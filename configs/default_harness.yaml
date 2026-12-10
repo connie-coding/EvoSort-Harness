@@ -1,0 +1,44 @@
+# EvoSort-Harness Default Configuration
+experiment:
+  name: "evosort_libero_v1"
+  seed: 42
+  output_dir: "results"
+  save_videos: true
+  save_keyframe_strips: true
+
+environment:
+  backend: "libero"
+  suite: "libero_object"          # High relevance to logistics pick-and-place into basket
+  task_ids: [0, 1, 2, 3, 4]       # Pick-and-place into basket tasks
+  episodes_per_task: 3
+  image_size: 256
+  max_steps: 280
+  flip_mujoco_image: true         # Critical LIBERO convention: 180-deg rotation for VLA
+
+policy:
+  # Supported backends: "lerobot_smolvla", "lerobot_pi05", "openpi_ws"
+  backend: "lerobot_smolvla"
+  pretrained_path: "lerobot/smolvla_base"
+  device: "cuda"
+  n_action_steps: 10
+  openpi_host: "127.0.0.1"
+  openpi_port: 8000
+
+harness:
+  enabled: true
+  monitor_interval_steps: 35      # Check execution progress every N sim steps
+  stagnation_window: 40           # Steps with near-zero EEF displacement -> stagnation
+  stagnation_eef_thresh: 0.015    # Meters
+  max_recoveries_per_episode: 2
+  reset_lift_steps: 18            # Safe upward lift + gripper open recovery primitive
+
+diagnostician:
+  # Supported backends: "qwen25_vl_local", "openai_api", "telemetry_hybrid"
+  backend: "qwen25_vl_local"
+  model_id: "Qwen/Qwen2.5-VL-7B-Instruct"
+  device: "cuda"
+  num_keyframes: 4
+
+regression_gate:
+  max_allowed_standard_drop: 0.02 # Standard suite SR cannot drop by > 2%
+  min_required_fault_gain: 0.05   # Fault suite SR must improve by >= 5% to MERGE

@@ -1,0 +1,601 @@
+{
+  "metadata": {
+    "policy_type": "smolvla",
+    "pretrained": "lerobot/smolvla_libero",
+    "suite": "libero_object",
+    "task_ids": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "episodes_per_task": 3,
+    "fault": "grasp_slip",
+    "mode": "harness",
+    "vlm_backend": "telemetry_hybrid"
+  },
+  "metrics": {
+    "suite_label": "harness_grasp_slip_libero_object",
+    "num_episodes": 15,
+    "success_count": 5,
+    "success_rate": 0.3333,
+    "avg_steps_success": 105.8,
+    "recovery_triggers": 20,
+    "recovered_count": 1,
+    "failure_breakdown": {
+      "GRASP_SLIP": 10
+    },
+    "fix_layer_breakdown": {
+      "HYBRID_HARNESS_AND_MODEL": 10
+    }
+  },
+  "episodes": [
+    {
+      "episode_id": "harness_grasp_slip_libero_object_t0_s0",
+      "suite": "libero_object",
+      "task_id": 0,
+      "task_name": "pick_up_the_alphabet_soup_and_place_it_in_the_basket",
+      "instruction": "pick up the alphabet soup and place it in the basket",
+      "fault_name": "grasp_slip",
+      "mode": "harness",
+      "success": false,
+      "total_steps": 320,
+      "elapsed_sec": 11.82,
+      "num_recoveries_triggered": 2,
+      "recovered_from_failure": false,
+      "diagnosis": {
+        "failure_type": "GRASP_SLIP",
+        "failure_step": 95,
+        "confidence": 0.75,
+        "root_cause": "Telemetry analysis classified episode failure as GRASP_SLIP near step 95.",
+        "visual_evidence": "Saved 4-frame chronological strip for inspection.",
+        "telemetry_evidence": "steps=320, grasped_steps=82 (first=48, last=319), eef_path_len=2.77m, max_z=0.273m, final_z=0.022m, fault_events=['action_noise', 'action_noise', 'action_noise']",
+        "recommended_fix_layer": "HYBRID_HARNESS_AND_MODEL",
+        "suggested_subgoal": "carefully re-approach and pick up the alphabet soup and place it in the basket",
+        "diagnostician_backend": "telemetry_hybrid"
+      },
+      "recovery_history": [
+        {
+          "strategy": "reset_and_retry",
+          "trigger_step": 122,
+          "new_instruction": "pick up the alphabet soup and place it in the basket",
+          "reset_steps": 18,
+          "reason": "Detected grasp slip/drop around step 121 (gripper width=0.0012m after lift). -> Grasp slip detected: lift arm safely, open gripper, flush VLA chunk queue, and re-grasp."
+        },
+        {
+          "strategy": "reset_and_retry",
+          "trigger_step": 209,
+          "new_instruction": "pick up the alphabet soup and place it in the basket",
+          "reset_steps": 18,
+          "reason": "Detected grasp slip/drop around step 208 (gripper width=0.0010m after lift). -> Grasp slip detected: lift arm safely, open gripper, flush VLA chunk queue, and re-grasp."
+        }
+      ],
+      "video_path": "results/exp_v2/videos/harness_grasp_slip_libero_object_t0_s0.mp4",
+      "keyframe_strip_path": "results/exp_v2/keyframes/harness_grasp_slip_libero_object_t0_s0_strip.png",
+      "advantage_tag": "negative",
+      "curated_for_finetune": false,
+      "extra_metrics": {}
+    },
+    {
+      "episode_id": "harness_grasp_slip_libero_object_t0_s1",
+      "suite": "libero_object",
+      "task_id": 0,
+      "task_name": "pick_up_the_alphabet_soup_and_place_it_in_the_basket",
+      "instruction": "pick up the alphabet soup and place it in the basket",
+      "fault_name": "grasp_slip",
+      "mode": "harness",
+      "success": false,
+      "total_steps": 320,
+      "elapsed_sec": 11.0,
+      "num_recoveries_triggered": 2,
+      "recovered_from_failure": false,
+      "diagnosis": {
+        "failure_type": "GRASP_SLIP",
+        "failure_step": 95,
+        "confidence": 0.75,
+        "root_cause": "Telemetry analysis classified episode failure as GRASP_SLIP near step 95.",
+        "visual_evidence": "Saved 4-frame chronological strip for inspection.",
+        "telemetry_evidence": "steps=320, grasped_steps=70 (first=53, last=291), eef_path_len=2.69m, max_z=0.284m, final_z=0.089m, fault_events=['action_noise', 'action_noise', 'action_noise']",
+        "recommended_fix_layer": "HYBRID_HARNESS_AND_MODEL",
+        "suggested_subgoal": "carefully re-approach and pick up the alphabet soup and place it in the basket",
+        "diagnostician_backend": "telemetry_hybrid"
+      },
+      "recovery_history": [
+        {
+          "strategy": "reset_and_retry",
+          "trigger_step": 122,
+          "new_instruction": "pick up the alphabet soup and place it in the basket",
+          "reset_steps": 18,
+          "reason": "Detected grasp slip/drop around step 121 (gripper width=0.0016m after lift). -> Grasp slip detected: lift arm safely, open gripper, flush VLA chunk queue, and re-grasp."
+        },
+        {
+          "strategy": "reset_and_retry",
+          "trigger_step": 216,
+          "new_instruction": "pick up the alphabet soup and place it in the basket",
+          "reset_steps": 18,
+          "reason": "Detected grasp slip/drop around step 215 (gripper width=0.0010m after lift). -> Grasp slip detected: lift arm safely, open gripper, flush VLA chunk queue, and re-grasp."
+        }
+      ],
+      "video_path": "results/exp_v2/videos/harness_grasp_slip_libero_object_t0_s1.mp4",
+      "keyframe_strip_path": "results/exp_v2/keyframes/harness_grasp_slip_libero_object_t0_s1_strip.png",
+      "advantage_tag": "negative",
+      "curated_for_finetune": false,
+      "extra_metrics": {}
+    },
+    {
+      "episode_id": "harness_grasp_slip_libero_object_t0_s2",
+      "suite": "libero_object",
+      "task_id": 0,
+      "task_name": "pick_up_the_alphabet_soup_and_place_it_in_the_basket",
+      "instruction": "pick up the alphabet soup and place it in the basket",
+      "fault_name": "grasp_slip",
+      "mode": "harness",
+      "success": false,
+      "total_steps": 320,
+      "elapsed_sec": 10.75,
+      "num_recoveries_triggered": 2,
+      "recovered_from_failure": false,
+      "diagnosis": {
+        "failure_type": "GRASP_SLIP",
+        "failure_step": 95,
+        "confidence": 0.75,
+        "root_cause": "Telemetry analysis classified episode failure as GRASP_SLIP near step 95.",
+        "visual_evidence": "Saved 4-frame chronological strip for inspection.",
+        "telemetry_evidence": "steps=320, grasped_steps=55 (first=58, last=296), eef_path_len=2.39m, max_z=0.266m, final_z=0.095m, fault_events=['action_noise', 'action_noise', 'action_noise']",
+        "recommended_fix_layer": "HYBRID_HARNESS_AND_MODEL",
+        "suggested_subgoal": "carefully re-approach and pick up the alphabet soup and place it in the basket",
+        "diagnostician_backend": "telemetry_hybrid"
+      },
+      "recovery_history": [
+        {
+          "strategy": "reset_and_retry",
+          "trigger_step": 118,
+          "new_instruction": "pick up the alphabet soup and place it in the basket",
+          "reset_steps": 18,
+          "reason": "Detected grasp slip/drop around step 117 (gripper width=0.0374m after lift). -> Grasp slip detected: lift arm safely, open gripper, flush VLA chunk queue, and re-grasp."
+        },
+        {
+          "strategy": "reset_and_retry",
+          "trigger_step": 229,
+          "new_instruction": "pick up the alphabet soup and place it in the basket",
+          "reset_steps": 18,
+          "reason": "Detected grasp slip/drop around step 228 (gripper width=0.0010m after lift). -> Grasp slip detected: lift arm safely, open gripper, flush VLA chunk queue, and re-grasp."
+        }
+      ],
+      "video_path": "results/exp_v2/videos/harness_grasp_slip_libero_object_t0_s2.mp4",
+      "keyframe_strip_path": "results/exp_v2/keyframes/harness_grasp_slip_libero_object_t0_s2_strip.png",
+      "advantage_tag": "negative",
+      "curated_for_finetune": false,
+      "extra_metrics": {}
+    },
+    {
+      "episode_id": "harness_grasp_slip_libero_object_t1_s0",
+      "suite": "libero_object",
+      "task_id": 1,
+      "task_name": "pick_up_the_cream_cheese_and_place_it_in_the_basket",
+      "instruction": "pick up the cream cheese and place it in the basket",
+      "fault_name": "grasp_slip",
+      "mode": "harness",
+      "success": true,
+      "total_steps": 101,
+      "elapsed_sec": 4.67,
+      "num_recoveries_triggered": 0,
+      "recovered_from_failure": false,
+      "diagnosis": null,
+      "recovery_history": [],
+      "video_path": "results/exp_v2/videos/harness_grasp_slip_libero_object_t1_s0.mp4",
+      "keyframe_strip_path": null,
+      "advantage_tag": "positive",
+      "curated_for_finetune": true,
+      "extra_metrics": {}
+    },
+    {
+      "episode_id": "harness_grasp_slip_libero_object_t1_s1",
+      "suite": "libero_object",
+      "task_id": 1,
+      "task_name": "pick_up_the_cream_cheese_and_place_it_in_the_basket",
+      "instruction": "pick up the cream cheese and place it in the basket",
+      "fault_name": "grasp_slip",
+      "mode": "harness",
+      "success": true,
+      "total_steps": 121,
+      "elapsed_sec": 4.9,
+      "num_recoveries_triggered": 1,
+      "recovered_from_failure": true,
+      "diagnosis": null,
+      "recovery_history": [
+        {
+          "strategy": "reset_and_retry",
+          "trigger_step": 118,
+          "new_instruction": "pick up the cream cheese and place it in the basket",
+          "reset_steps": 18,
+          "reason": "Detected grasp slip/drop around step 117 (gripper width=0.0374m after lift). -> Grasp slip detected: lift arm safely, open gripper, flush VLA chunk queue, and re-grasp."
+        }
+      ],
+      "video_path": "results/exp_v2/videos/harness_grasp_slip_libero_object_t1_s1.mp4",
+      "keyframe_strip_path": "results/exp_v2/keyframes/harness_grasp_slip_libero_object_t1_s1_strip.png",
+      "advantage_tag": "positive_recovery",
+      "curated_for_finetune": true,
+      "extra_metrics": {}
+    },
+    {
+      "episode_id": "harness_grasp_slip_libero_object_t1_s2",
+      "suite": "libero_object",
+      "task_id": 1,
+      "task_name": "pick_up_the_cream_cheese_and_place_it_in_the_basket",
+      "instruction": "pick up the cream cheese and place it in the basket",
+      "fault_name": "grasp_slip",
+      "mode": "harness",
+      "success": false,
+      "total_steps": 320,
+      "elapsed_sec": 10.34,
+      "num_recoveries_triggered": 2,
+      "recovered_from_failure": false,
+      "diagnosis": {
+        "failure_type": "GRASP_SLIP",
+        "failure_step": 95,
+        "confidence": 0.75,
+        "root_cause": "Telemetry analysis classified episode failure as GRASP_SLIP near step 95.",
+        "visual_evidence": "Saved 4-frame chronological strip for inspection.",
+        "telemetry_evidence": "steps=320, grasped_steps=47 (first=55, last=313), eef_path_len=2.09m, max_z=0.260m, final_z=0.074m, fault_events=['action_noise', 'action_noise', 'action_noise']",
+        "recommended_fix_layer": "HYBRID_HARNESS_AND_MODEL",
+        "suggested_subgoal": "carefully re-approach and pick up the cream cheese and place it in the basket",
+        "diagnostician_backend": "telemetry_hybrid"
+      },
+      "recovery_history": [
+        {
+          "strategy": "reset_and_retry",
+          "trigger_step": 118,
+          "new_instruction": "pick up the cream cheese and place it in the basket",
+          "reset_steps": 18,
+          "reason": "Detected grasp slip/drop around step 117 (gripper width=0.0374m after lift). -> Grasp slip detected: lift arm safely, open gripper, flush VLA chunk queue, and re-grasp."
+        },
+        {
+          "strategy": "reset_and_retry",
+          "trigger_step": 197,
+          "new_instruction": "pick up the cream cheese and place it in the basket",
+          "reset_steps": 18,
+          "reason": "Detected grasp slip/drop around step 196 (gripper width=0.0010m after lift). -> Grasp slip detected: lift arm safely, open gripper, flush VLA chunk queue, and re-grasp."
+        }
+      ],
+      "video_path": "results/exp_v2/videos/harness_grasp_slip_libero_object_t1_s2.mp4",
+      "keyframe_strip_path": "results/exp_v2/keyframes/harness_grasp_slip_libero_object_t1_s2_strip.png",
+      "advantage_tag": "negative",
+      "curated_for_finetune": false,
+      "extra_metrics": {}
+    },
+    {
+      "episode_id": "harness_grasp_slip_libero_object_t2_s0",
+      "suite": "libero_object",
+      "task_id": 2,
+      "task_name": "pick_up_the_salad_dressing_and_place_it_in_the_basket",
+      "instruction": "pick up the salad dressing and place it in the basket",
+      "fault_name": "grasp_slip",
+      "mode": "harness",
+      "success": true,
+      "total_steps": 102,
+      "elapsed_sec": 4.78,
+      "num_recoveries_triggered": 0,
+      "recovered_from_failure": false,
+      "diagnosis": null,
+      "recovery_history": [],
+      "video_path": "results/exp_v2/videos/harness_grasp_slip_libero_object_t2_s0.mp4",
+      "keyframe_strip_path": null,
+      "advantage_tag": "positive",
+      "curated_for_finetune": true,
+      "extra_metrics": {}
+    },
+    {
+      "episode_id": "harness_grasp_slip_libero_object_t2_s1",
+      "suite": "libero_object",
+      "task_id": 2,
+      "task_name": "pick_up_the_salad_dressing_and_place_it_in_the_basket",
+      "instruction": "pick up the salad dressing and place it in the basket",
+      "fault_name": "grasp_slip",
+      "mode": "harness",
+      "success": true,
+      "total_steps": 102,
+      "elapsed_sec": 5.05,
+      "num_recoveries_triggered": 0,
+      "recovered_from_failure": false,
+      "diagnosis": null,
+      "recovery_history": [],
+      "video_path": "results/exp_v2/videos/harness_grasp_slip_libero_object_t2_s1.mp4",
+      "keyframe_strip_path": null,
+      "advantage_tag": "positive",
+      "curated_for_finetune": true,
+      "extra_metrics": {}
+    },
+    {
+      "episode_id": "harness_grasp_slip_libero_object_t2_s2",
+      "suite": "libero_object",
+      "task_id": 2,
+      "task_name": "pick_up_the_salad_dressing_and_place_it_in_the_basket",
+      "instruction": "pick up the salad dressing and place it in the basket",
+      "fault_name": "grasp_slip",
+      "mode": "harness",
+      "success": false,
+      "total_steps": 320,
+      "elapsed_sec": 11.35,
+      "num_recoveries_triggered": 2,
+      "recovered_from_failure": false,
+      "diagnosis": {
+        "failure_type": "GRASP_SLIP",
+        "failure_step": 95,
+        "confidence": 0.75,
+        "root_cause": "Telemetry analysis classified episode failure as GRASP_SLIP near step 95.",
+        "visual_evidence": "Saved 4-frame chronological strip for inspection.",
+        "telemetry_evidence": "steps=320, grasped_steps=16 (first=189, last=275), eef_path_len=1.53m, max_z=0.250m, final_z=0.202m, fault_events=['action_noise', 'action_noise', 'action_noise']",
+        "recommended_fix_layer": "HYBRID_HARNESS_AND_MODEL",
+        "suggested_subgoal": "carefully re-approach and pick up the salad dressing and place it in the basket",
+        "diagnostician_backend": "telemetry_hybrid"
+      },
+      "recovery_history": [
+        {
+          "strategy": "reset_and_retry",
+          "trigger_step": 207,
+          "new_instruction": "pick up the salad dressing and place it in the basket",
+          "reset_steps": 18,
+          "reason": "Detected grasp slip/drop around step 206 (gripper width=0.0010m after lift). -> Grasp slip detected: lift arm safely, open gripper, flush VLA chunk queue, and re-grasp."
+        },
+        {
+          "strategy": "reset_and_retry",
+          "trigger_step": 284,
+          "new_instruction": "pick up the salad dressing and place it in the basket",
+          "reset_steps": 18,
+          "reason": "Detected grasp slip/drop around step 283 (gripper width=0.0010m after lift). -> Grasp slip detected: lift arm safely, open gripper, flush VLA chunk queue, and re-grasp."
+        }
+      ],
+      "video_path": "results/exp_v2/videos/harness_grasp_slip_libero_object_t2_s2.mp4",
+      "keyframe_strip_path": "results/exp_v2/keyframes/harness_grasp_slip_libero_object_t2_s2_strip.png",
+      "advantage_tag": "negative",
+      "curated_for_finetune": false,
+      "extra_metrics": {}
+    },
+    {
+      "episode_id": "harness_grasp_slip_libero_object_t3_s0",
+      "suite": "libero_object",
+      "task_id": 3,
+      "task_name": "pick_up_the_bbq_sauce_and_place_it_in_the_basket",
+      "instruction": "pick up the bbq sauce and place it in the basket",
+      "fault_name": "grasp_slip",
+      "mode": "harness",
+      "success": false,
+      "total_steps": 320,
+      "elapsed_sec": 9.93,
+      "num_recoveries_triggered": 2,
+      "recovered_from_failure": false,
+      "diagnosis": {
+        "failure_type": "GRASP_SLIP",
+        "failure_step": 95,
+        "confidence": 0.75,
+        "root_cause": "Telemetry analysis classified episode failure as GRASP_SLIP near step 95.",
+        "visual_evidence": "Saved 4-frame chronological strip for inspection.",
+        "telemetry_evidence": "steps=320, grasped_steps=71 (first=59, last=312), eef_path_len=2.33m, max_z=0.273m, final_z=0.139m, fault_events=['action_noise', 'action_noise', 'action_noise']",
+        "recommended_fix_layer": "HYBRID_HARNESS_AND_MODEL",
+        "suggested_subgoal": "carefully re-approach and pick up the bbq sauce and place it in the basket",
+        "diagnostician_backend": "telemetry_hybrid"
+      },
+      "recovery_history": [
+        {
+          "strategy": "reset_and_retry",
+          "trigger_step": 122,
+          "new_instruction": "pick up the bbq sauce and place it in the basket",
+          "reset_steps": 18,
+          "reason": "Detected grasp slip/drop around step 121 (gripper width=0.0010m after lift). -> Grasp slip detected: lift arm safely, open gripper, flush VLA chunk queue, and re-grasp."
+        },
+        {
+          "strategy": "reset_and_retry",
+          "trigger_step": 216,
+          "new_instruction": "pick up the bbq sauce and place it in the basket",
+          "reset_steps": 18,
+          "reason": "Detected grasp slip/drop around step 215 (gripper width=0.0011m after lift). -> Grasp slip detected: lift arm safely, open gripper, flush VLA chunk queue, and re-grasp."
+        }
+      ],
+      "video_path": "results/exp_v2/videos/harness_grasp_slip_libero_object_t3_s0.mp4",
+      "keyframe_strip_path": "results/exp_v2/keyframes/harness_grasp_slip_libero_object_t3_s0_strip.png",
+      "advantage_tag": "negative",
+      "curated_for_finetune": false,
+      "extra_metrics": {}
+    },
+    {
+      "episode_id": "harness_grasp_slip_libero_object_t3_s1",
+      "suite": "libero_object",
+      "task_id": 3,
+      "task_name": "pick_up_the_bbq_sauce_and_place_it_in_the_basket",
+      "instruction": "pick up the bbq sauce and place it in the basket",
+      "fault_name": "grasp_slip",
+      "mode": "harness",
+      "success": false,
+      "total_steps": 320,
+      "elapsed_sec": 11.05,
+      "num_recoveries_triggered": 2,
+      "recovered_from_failure": false,
+      "diagnosis": {
+        "failure_type": "GRASP_SLIP",
+        "failure_step": 95,
+        "confidence": 0.75,
+        "root_cause": "Telemetry analysis classified episode failure as GRASP_SLIP near step 95.",
+        "visual_evidence": "Saved 4-frame chronological strip for inspection.",
+        "telemetry_evidence": "steps=320, grasped_steps=81 (first=50, last=308), eef_path_len=2.31m, max_z=0.303m, final_z=0.121m, fault_events=['action_noise', 'action_noise', 'action_noise']",
+        "recommended_fix_layer": "HYBRID_HARNESS_AND_MODEL",
+        "suggested_subgoal": "carefully re-approach and pick up the bbq sauce and place it in the basket",
+        "diagnostician_backend": "telemetry_hybrid"
+      },
+      "recovery_history": [
+        {
+          "strategy": "reset_and_retry",
+          "trigger_step": 122,
+          "new_instruction": "pick up the bbq sauce and place it in the basket",
+          "reset_steps": 18,
+          "reason": "Detected grasp slip/drop around step 121 (gripper width=0.0010m after lift). -> Grasp slip detected: lift arm safely, open gripper, flush VLA chunk queue, and re-grasp."
+        },
+        {
+          "strategy": "reset_and_retry",
+          "trigger_step": 211,
+          "new_instruction": "pick up the bbq sauce and place it in the basket",
+          "reset_steps": 18,
+          "reason": "Detected grasp slip/drop around step 210 (gripper width=0.0010m after lift). -> Grasp slip detected: lift arm safely, open gripper, flush VLA chunk queue, and re-grasp."
+        }
+      ],
+      "video_path": "results/exp_v2/videos/harness_grasp_slip_libero_object_t3_s1.mp4",
+      "keyframe_strip_path": "results/exp_v2/keyframes/harness_grasp_slip_libero_object_t3_s1_strip.png",
+      "advantage_tag": "negative",
+      "curated_for_finetune": false,
+      "extra_metrics": {}
+    },
+    {
+      "episode_id": "harness_grasp_slip_libero_object_t3_s2",
+      "suite": "libero_object",
+      "task_id": 3,
+      "task_name": "pick_up_the_bbq_sauce_and_place_it_in_the_basket",
+      "instruction": "pick up the bbq sauce and place it in the basket",
+      "fault_name": "grasp_slip",
+      "mode": "harness",
+      "success": true,
+      "total_steps": 103,
+      "elapsed_sec": 4.82,
+      "num_recoveries_triggered": 0,
+      "recovered_from_failure": false,
+      "diagnosis": null,
+      "recovery_history": [],
+      "video_path": "results/exp_v2/videos/harness_grasp_slip_libero_object_t3_s2.mp4",
+      "keyframe_strip_path": null,
+      "advantage_tag": "positive",
+      "curated_for_finetune": true,
+      "extra_metrics": {}
+    },
+    {
+      "episode_id": "harness_grasp_slip_libero_object_t4_s0",
+      "suite": "libero_object",
+      "task_id": 4,
+      "task_name": "pick_up_the_ketchup_and_place_it_in_the_basket",
+      "instruction": "pick up the ketchup and place it in the basket",
+      "fault_name": "grasp_slip",
+      "mode": "harness",
+      "success": false,
+      "total_steps": 320,
+      "elapsed_sec": 11.3,
+      "num_recoveries_triggered": 1,
+      "recovered_from_failure": false,
+      "diagnosis": {
+        "failure_type": "GRASP_SLIP",
+        "failure_step": 95,
+        "confidence": 0.75,
+        "root_cause": "Telemetry analysis classified episode failure as GRASP_SLIP near step 95.",
+        "visual_evidence": "Saved 4-frame chronological strip for inspection.",
+        "telemetry_evidence": "steps=320, grasped_steps=67 (first=56, last=255), eef_path_len=1.94m, max_z=0.328m, final_z=0.173m, fault_events=['action_noise', 'action_noise', 'action_noise']",
+        "recommended_fix_layer": "HYBRID_HARNESS_AND_MODEL",
+        "suggested_subgoal": "carefully re-approach and pick up the ketchup and place it in the basket",
+        "diagnostician_backend": "telemetry_hybrid"
+      },
+      "recovery_history": [
+        {
+          "strategy": "reset_and_retry",
+          "trigger_step": 264,
+          "new_instruction": "pick up the ketchup and place it in the basket",
+          "reset_steps": 18,
+          "reason": "Detected grasp slip/drop around step 263 (gripper width=0.0010m after lift). -> Grasp slip detected: lift arm safely, open gripper, flush VLA chunk queue, and re-grasp."
+        }
+      ],
+      "video_path": "results/exp_v2/videos/harness_grasp_slip_libero_object_t4_s0.mp4",
+      "keyframe_strip_path": "results/exp_v2/keyframes/harness_grasp_slip_libero_object_t4_s0_strip.png",
+      "advantage_tag": "negative",
+      "curated_for_finetune": false,
+      "extra_metrics": {}
+    },
+    {
+      "episode_id": "harness_grasp_slip_libero_object_t4_s1",
+      "suite": "libero_object",
+      "task_id": 4,
+      "task_name": "pick_up_the_ketchup_and_place_it_in_the_basket",
+      "instruction": "pick up the ketchup and place it in the basket",
+      "fault_name": "grasp_slip",
+      "mode": "harness",
+      "success": false,
+      "total_steps": 320,
+      "elapsed_sec": 10.86,
+      "num_recoveries_triggered": 2,
+      "recovered_from_failure": false,
+      "diagnosis": {
+        "failure_type": "GRASP_SLIP",
+        "failure_step": 95,
+        "confidence": 0.75,
+        "root_cause": "Telemetry analysis classified episode failure as GRASP_SLIP near step 95.",
+        "visual_evidence": "Saved 4-frame chronological strip for inspection.",
+        "telemetry_evidence": "steps=320, grasped_steps=81 (first=51, last=305), eef_path_len=2.46m, max_z=0.308m, final_z=0.073m, fault_events=['action_noise', 'action_noise', 'action_noise']",
+        "recommended_fix_layer": "HYBRID_HARNESS_AND_MODEL",
+        "suggested_subgoal": "carefully re-approach and pick up the ketchup and place it in the basket",
+        "diagnostician_backend": "telemetry_hybrid"
+      },
+      "recovery_history": [
+        {
+          "strategy": "reset_and_retry",
+          "trigger_step": 133,
+          "new_instruction": "pick up the ketchup and place it in the basket",
+          "reset_steps": 18,
+          "reason": "Detected grasp slip/drop around step 132 (gripper width=0.0031m after lift). -> Grasp slip detected: lift arm safely, open gripper, flush VLA chunk queue, and re-grasp."
+        },
+        {
+          "strategy": "reset_and_retry",
+          "trigger_step": 228,
+          "new_instruction": "pick up the ketchup and place it in the basket",
+          "reset_steps": 18,
+          "reason": "Detected grasp slip/drop around step 227 (gripper width=0.0010m after lift). -> Grasp slip detected: lift arm safely, open gripper, flush VLA chunk queue, and re-grasp."
+        }
+      ],
+      "video_path": "results/exp_v2/videos/harness_grasp_slip_libero_object_t4_s1.mp4",
+      "keyframe_strip_path": "results/exp_v2/keyframes/harness_grasp_slip_libero_object_t4_s1_strip.png",
+      "advantage_tag": "negative",
+      "curated_for_finetune": false,
+      "extra_metrics": {}
+    },
+    {
+      "episode_id": "harness_grasp_slip_libero_object_t4_s2",
+      "suite": "libero_object",
+      "task_id": 4,
+      "task_name": "pick_up_the_ketchup_and_place_it_in_the_basket",
+      "instruction": "pick up the ketchup and place it in the basket",
+      "fault_name": "grasp_slip",
+      "mode": "harness",
+      "success": false,
+      "total_steps": 320,
+      "elapsed_sec": 10.42,
+      "num_recoveries_triggered": 2,
+      "recovered_from_failure": false,
+      "diagnosis": {
+        "failure_type": "GRASP_SLIP",
+        "failure_step": 95,
+        "confidence": 0.75,
+        "root_cause": "Telemetry analysis classified episode failure as GRASP_SLIP near step 95.",
+        "visual_evidence": "Saved 4-frame chronological strip for inspection.",
+        "telemetry_evidence": "steps=320, grasped_steps=78 (first=49, last=288), eef_path_len=2.55m, max_z=0.315m, final_z=0.102m, fault_events=['action_noise', 'action_noise', 'action_noise']",
+        "recommended_fix_layer": "HYBRID_HARNESS_AND_MODEL",
+        "suggested_subgoal": "carefully re-approach and pick up the ketchup and place it in the basket",
+        "diagnostician_backend": "telemetry_hybrid"
+      },
+      "recovery_history": [
+        {
+          "strategy": "reset_and_retry",
+          "trigger_step": 122,
+          "new_instruction": "pick up the ketchup and place it in the basket",
+          "reset_steps": 18,
+          "reason": "Detected grasp slip/drop around step 121 (gripper width=0.0010m after lift). -> Grasp slip detected: lift arm safely, open gripper, flush VLA chunk queue, and re-grasp."
+        },
+        {
+          "strategy": "reset_and_retry",
+          "trigger_step": 217,
+          "new_instruction": "pick up the ketchup and place it in the basket",
+          "reset_steps": 18,
+          "reason": "Detected grasp slip/drop around step 216 (gripper width=0.0011m after lift). -> Grasp slip detected: lift arm safely, open gripper, flush VLA chunk queue, and re-grasp."
+        }
+      ],
+      "video_path": "results/exp_v2/videos/harness_grasp_slip_libero_object_t4_s2.mp4",
+      "keyframe_strip_path": "results/exp_v2/keyframes/harness_grasp_slip_libero_object_t4_s2_strip.png",
+      "advantage_tag": "negative",
+      "curated_for_finetune": false,
+      "extra_metrics": {}
+    }
+  ]
+}

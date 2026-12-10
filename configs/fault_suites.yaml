@@ -1,0 +1,46 @@
+# Logistics-Inspired Fault Injection Suites for LIBERO
+# Maps directly to real-world warehouse sorting failure modes:
+#   1. Grasp Slip / Drop (low friction + mid-transfer release)
+#   2. Obstacle / Collision Perturbation (action disturbance + wrist offset)
+#   3. Placement Offset / Horizon Pressure (tight horizon + noisy approach)
+
+fault_suites:
+  clean:
+    name: "clean"
+    description: "Nominal LIBERO pick-and-place task (regression baseline)."
+    friction_scale: 1.0
+    action_noise_std: 0.0
+    mid_episode_slip_step: null
+    mid_episode_slip_duration: 0
+    initial_eef_jitter: 0.0
+    max_steps_override: null
+
+  grasp_slip:
+    name: "grasp_slip"
+    description: "Simulates slippery plastic parcel drop mid-transfer (low friction + brief gripper slip)."
+    friction_scale: 0.35
+    action_noise_std: 0.02
+    mid_episode_slip_step: 95
+    mid_episode_slip_duration: 10
+    initial_eef_jitter: 0.0
+    max_steps_override: 320
+
+  execution_perturbation:
+    name: "execution_perturbation"
+    description: "Simulates cluttered sorting collision / calibration drift via wrist jitter and action noise."
+    friction_scale: 0.75
+    action_noise_std: 0.06
+    mid_episode_slip_step: null
+    mid_episode_slip_duration: 0
+    initial_eef_jitter: 0.04
+    max_steps_override: 320
+
+  compound_stress:
+    name: "compound_stress"
+    description: "Combined low-friction slip + execution drift stress test."
+    friction_scale: 0.45
+    action_noise_std: 0.04
+    mid_episode_slip_step: 85
+    mid_episode_slip_duration: 8
+    initial_eef_jitter: 0.03
+    max_steps_override: 340

@@ -1,0 +1,15 @@
+{
+  "candidate_name": "evosort_harness_v1",
+  "baseline_name": "vanilla_smolvla_libero",
+  "standard_baseline_sr": 0.8667,
+  "standard_candidate_sr": 0.9333,
+  "standard_delta": 0.0666,
+  "fault_baseline_sr": 0.4,
+  "fault_candidate_sr": 0.4,
+  "fault_delta": 0.0,
+  "max_allowed_standard_drop": 0.02,
+  "min_required_fault_gain": 0.05,
+  "decision": "ROLLBACK",
+  "reason": "FAILED (INSUFFICIENT GAIN): Fault suite gain +0.0% is below minimum threshold +5.0%. Rollback triggered.",
+  "timestamp": "2026-12-10 07:04:46 UTC"
+}

@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "evosort-harness"
+version = "0.1.0"
+description = "Self-Evolving Embodied Agent Harness for VLA Manipulation: Execute -> Auto-Eval -> VLM Failure Diagnosis -> Harness/Model Recovery -> Regression Gate"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "pillow>=10.0",
+    "pyyaml>=6.0",
+    "imageio>=2.31",
+    "imageio-ffmpeg>=0.4.9",
+]
+
+[project.optional-dependencies]
+vlm = [
+    "openai>=1.30",
+    "transformers>=4.49",
+    "qwen-vl-utils>=0.0.8",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
