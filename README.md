@@ -80,7 +80,23 @@ flowchart LR
    - 当包裹在搬运中途打滑跌落，物体会翻倒或滚落到桌面边缘/篮子旁等**策略从未见过的 OOD 姿态**，且低摩擦表面（`0.35×`）对夹爪接触力提出更高要求。此时单纯在 Harness 层复位重抓无法教会模型“如何扶正或抓取翻倒的低摩擦包裹”。
    - **回归门禁（`RegressionGate`）准确拦截了无效的 Harness 补丁并触发 `ROLLBACK`**；同时 `TrajectoryDataCurator` 已自动将本次运行中的 `positive_recovery` 与 `negative` 轨迹整理至 `results/exp_v2/curated_trajectories/manifest.jsonl`，可直接通过 `scripts/run_lora_finetune.sh` 进入下一轮模型层 LoRA / RECAP 后训练！
 
-### 3.3 诊断关键帧可视化样例（4 帧时序连环画）
+### 3.3 防特权信息泄露审计与严格零泄露重测（`exp_v3_zero_leak`）
+
+在完成早期原型迭代后，我们对 Harness 代码进行了严格的 **Sim2Real 防特权信息泄露（Zero Oracle Leakage）审计**：
+- **发现与修复**：彻底移除了 `evaluator.py` 和 `diagnostician.py` 中对仿真器故障注入标签 `info["fault_event"]` 的任何读取，确保在线监控与离线诊断 **100% 仅依赖真机同样可观测的本体遥测（Franka 夹爪指距 `gripper_qpos`、末端位姿 `eef_pos`、动作幅值）与相机视觉帧**，并在 `tests/test_harness_components.py` 中新增 `test_zero_oracle_leakage_in_harness()` 自动化守门测试防止回归引入。
+- **严格零泄露 90 回合重测结果（`results/exp_v3_zero_leak/`）**：
+
+| 评测集（各 15 回合，零泄露纯本体信号） | Vanilla Baseline | Zero-Leakage Harness | 在线触发次数 | Regression Gate 决策 |
+| :--- | :---: | :---: | :---: | :---: |
+| **`clean`**（标准回归集） | 93.3% (14/15) | 86.7% (13/15) | 2 次 | ⛔ 标准集掉 1 局（-6.7%） |
+| **`execution_perturbation`**（手抖/偏移） | 93.3% (14/15) | 93.3% (14/15) | 2 次 | ⛔ ROLLBACK |
+| **`grasp_slip`**（0.35× 低摩擦 + 滑脱） | 40.0% (6/15) | 40.0% (6/15) | **15 次** | ⛔ ROLLBACK |
+
+- **零泄露重测带来的关键洞察**：
+  1. **纯本体信号即可精准感知异常**：即使完全屏蔽 `fault_event`，仅凭夹爪宽距与末端位移，监控器在 `clean` 和 `execution_perturbation` 上仅触发 2 次，而在 `grasp_slip` 上精准触发 15 次，且离线诊断在零泄露下依然准确将 9 个基线失败回合归因为 `GRASP_SLIP (7)` + `PLACEMENT_OFFSET (2)`。
+  2. **验证了回归门禁与模型层后训练的必要性**：在严格零泄露条件下，简单的启发式归位规则在强基线（93.3%）上偶发误打断（掉 1 局）且无法解决 OOD 翻倒抓取，`RegressionGate` 如实触发 `ROLLBACK` 拦截不成熟规则，进一步印证了将筛选轨迹（`results/exp_v3_zero_leak/curated_trajectories/manifest.jsonl`）回流模型层做 LoRA / RECAP 后训练的必要性。
+
+### 3.4 诊断关键帧可视化样例（4 帧时序连环画）
 
 * **Harness v2 在线自救成功样例（`execution_perturbation` Task 2 ep=2，2 次复位后成功入篮）**：
   ![Harness Recovery Success](results/exp_v2/keyframes/harness_execution_perturbation_libero_object_t2_s2_strip.png)

@@ -88,30 +88,27 @@ def summarize_telemetry(telemetry: Sequence[StepTelemetry]) -> tuple[str, Failur
 
     total_steps = len(telemetry)
     grasp_steps = [t.step for t in telemetry if t.is_grasping_heuristic]
-    fault_events = [(t.step, t.info.get("fault_event")) for t in telemetry if t.info.get("fault_event")]
 
     positions = np.array([t.eef_pos for t in telemetry], dtype=np.float32)
     total_path = float(np.sum(np.linalg.norm(np.diff(positions, axis=0), axis=1))) if total_steps > 1 else 0.0
     final_z = float(positions[-1, 2])
     max_z = float(positions[:, 2].max())
+    avg_action_norm = float(np.mean([t.action_norm for t in telemetry]))
 
-    # Heuristic failure prior from telemetry
+    # Purely observable proprioceptive failure prior (zero simulator/injector oracle leakage)
     prior_type = FailureType.TIMEOUT
     fail_step: Optional[int] = total_steps - 1
 
-    slip_events = [s for s, ev in fault_events if ev == "mid_episode_grasp_slip"]
-    if slip_events:
-        prior_type = FailureType.GRASP_SLIP
-        fail_step = slip_events[0]
-    elif grasp_steps and grasp_steps[-1] < total_steps - 25:
-        # Held object earlier, lost it well before episode end
+    if grasp_steps and grasp_steps[-1] < total_steps - 25:
+        # Held object earlier, lost it well before episode end -> grasp slip / drop
         prior_type = FailureType.GRASP_SLIP
         fail_step = grasp_steps[-1]
     elif grasp_steps and grasp_steps[-1] >= total_steps - 25:
         # Carried object until near the end but task still not complete -> placement offset
         prior_type = FailureType.PLACEMENT_OFFSET
         fail_step = grasp_steps[-1]
-    elif total_path < 0.25:
+    elif total_path < 0.25 and avg_action_norm > 0.2:
+        # High commanded motion with tiny actual EEF travel -> physical jam / collision
         prior_type = FailureType.OBSTACLE_COLLISION
         fail_step = total_steps // 2
 
@@ -119,7 +116,7 @@ def summarize_telemetry(telemetry: Sequence[StepTelemetry]) -> tuple[str, Failur
         f"steps={total_steps}, grasped_steps={len(grasp_steps)} "
         f"(first={grasp_steps[0] if grasp_steps else 'none'}, last={grasp_steps[-1] if grasp_steps else 'none'}), "
         f"eef_path_len={total_path:.2f}m, max_z={max_z:.3f}m, final_z={final_z:.3f}m, "
-        f"fault_events={[ev for _, ev in fault_events[:3]]}"
+        f"avg_action_norm={avg_action_norm:.2f}"
     )
     return summary, prior_type, fail_step
 

@@ -77,25 +77,21 @@ class ExecutionMonitor:
             if prior_grasp_steps >= self.min_grasp_confirm_steps:
                 self._was_holding_object = True
 
-        # 1. Detect mid-transfer grasp slip: previously holding object, now empty after slip/drop
+        # 1. Detect mid-transfer grasp slip purely from real-robot-observable proprioception
+        #    (no simulator/injector oracle signals): previously confirmed holding an object,
+        #    then gripper fingers snap completely shut (empty) while still commanding close.
         if self._was_holding_object and len(telemetry) >= 12:
             recent = telemetry[-8:]
             still_holding = any(t.is_grasping_heuristic for t in recent)
-            slip_event = any(t.info.get("fault_event") == "mid_episode_grasp_slip" for t in telemetry[-15:])
-            # Require the slip burst to finish before triggering reset so we don't fight the slip window
-            slip_active_now = cur.info.get("fault_event") == "mid_episode_grasp_slip"
             cur_width = float(abs(cur.gripper_qpos[0]) + abs(cur.gripper_qpos[1])) / 2.0
-            if not slip_active_now and (
-                (not still_holding and cur_width < 0.0045 and cur.action[6] > 0.2)
-                or (slip_event and not still_holding)
-            ):
+            if not still_holding and cur_width < 0.0045 and cur.action[6] > 0.2:
                 self._was_holding_object = False
                 self._grasp_confirm_count = 0
                 self._last_trigger_step = cur.step
                 return (
                     True,
                     FailureType.GRASP_SLIP,
-                    f"Detected grasp slip/drop around step {cur.step} (gripper width={cur_width:.4f}m after lift).",
+                    f"Detected grasp slip/drop around step {cur.step} (empty closed gripper width={cur_width:.4f}m after lift).",
                 )
 
         # 2. Detect stagnation / collision jam: EEF barely moved over stagnation_window

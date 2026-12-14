@@ -117,9 +117,19 @@ def test_regression_gate_merge_and_rollback() -> None:
     assert r_low.decision == "ROLLBACK"
 
 
+def test_zero_oracle_leakage_in_harness() -> None:
+    """Verify neither ExecutionMonitor nor FailureDiagnostician depends on simulator fault_event tags."""
+    src_dir = Path(__file__).resolve().parents[1] / "src" / "evosort" / "harness"
+    for fname in ("evaluator.py", "diagnostician.py", "recovery_router.py"):
+        text = (src_dir / fname).read_text(encoding="utf-8")
+        assert "fault_event" not in text, f"Oracle leakage found in {fname}!"
+        assert "fault_active" not in text, f"Oracle leakage found in {fname}!"
+
+
 if __name__ == "__main__":
     test_fault_injector_mid_episode_slip()
     test_monitor_detects_grasp_slip_and_stagnation()
     test_router_and_diagnostician_and_curator()
     test_regression_gate_merge_and_rollback()
+    test_zero_oracle_leakage_in_harness()
     print("ALL UNIT TESTS PASSED!")
