@@ -104,14 +104,16 @@ flowchart LR
   1. **小样本（15 局）易出方差假象，大样本（50 局）+ 回归门禁才能暴露真实负优化**：在 15 局小样本下，单局 6.7% 的随机波动容易让启发式规则呈现出表面提分（`exp_v2`）；扩大至全套 10 任务 50 局并彻底去除特权标签后，过早触发（`min_step=75`）的 `v2` 在强基线（90.0%）上暴露出 **-4.0% ~ -6.0%** 的真实退化，`RegressionGate` 准确全部拦截触发 `ROLLBACK`。
   2. **异常检测有效，且诊断直指改进方向**：分析 `v2` 误触发日志发现，正常任务在 120~140 步即可完成，75 步触发导致误伤 2 局正常回合。
 
-- **针对 `v2` 误伤根因升级 `v3`（超时守卫 `min_step=155` + `max_recoveries=1`，100% 零泄露）200 回合重测（`results/exp_v5_v3_50ep/`）——正式通过 `✅ MERGE APPROVED`！**
+- **针对 `v2` 误伤根因升级 `v3`（超时守卫 `min_step=155` + `max_recoveries=1`，100% 零泄露）全 4 组完整矩阵实测（`results/exp_v5_v3_50ep/`，50 局/组）**：
 
-| 评测集（全 10 任务 × 5 局 = 50 局/组，零泄露） | Vanilla Baseline | **EvoSort Harness v3**<br>*(超时守卫 + 闭环归位)* | 变化 ($\Delta$) | 在线救回局数 | Regression Gate 决策 |
+| 评测集（全 10 任务 × 5 局 = 50 局/组，零泄露） | Vanilla Baseline | Harness v2<br>*(75步触发)* | **EvoSort Harness v3**<br>*(155步超时守卫)* | `v3` 触发次数 | Regression Gate (`v3`) |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **`clean`**（标准回归集） | 90.0% (45/50) | **92.0%** (46/50) | **+2.0%** | 2 局 | ✅ PASS（零退化反涨） |
-| **`approach_deflection`**（强接近碰撞偏移） | 4.0% (2/50) | **18.0%** (9/50) | **+14.0% (4.5×)** | **6 局** | **✅ MERGE APPROVED** |
+| **`clean`**（标准回归集） | 90.0% (45/50) | 86.0% (43/50) | **92.0%** (46/50, **+2.0%**) | **6** *(v2: 13)* | ✅ PASS（零退化反涨） |
+| **`approach_deflection`**（强接近碰撞偏移） | 4.0% (2/50) | — | **18.0%** (9/50, **+14.0%, 4.5×**) | 47 *(救回 6 局)* | **✅ MERGE APPROVED** |
+| **`execution_perturbation`**（轻度随机抖动） | 90.0% (45/50) | 86.0% (43/50) | 86.0% (43/50, -4.0%) | **6** *(v2: 15)* | ⛔ ROLLBACK（已近基线天花板） |
+| **`grasp_slip`**（0.35× 低摩擦中途滑脱） | 44.0% (22/50) | 38.0% (19/50) | **40.0%** (20/50, -4.0%) | **30** *(v2: 54)* | ⛔ ROLLBACK（需模型层后训练） |
 
-> 完整 50 局零泄露 `✅ MERGE` 回归门禁报告见：[results/exp_v5_v3_50ep/regression_report_deflection.md](results/exp_v5_v3_50ep/regression_report_deflection.md)。同时，针对低摩擦翻倒（`grasp_slip`）等 OOD 接触难题，系统继续利用沉淀的轨迹清单（`manifest.jsonl`）交由下游 **模型层 LoRA / RECAP 后训练**（`scripts/run_lora_finetune.sh`）解决。
+> 完整 50 局零泄露回归报告见：[regression_report_deflection.md](results/exp_v5_v3_50ep/regression_report_deflection.md)（`✅ MERGE`）、[regression_report_perturbation.md](results/exp_v5_v3_50ep/regression_report_perturbation.md) 与 [regression_report_grasp_slip.md](results/exp_v5_v3_50ep/regression_report_grasp_slip.md)（`⛔ ROLLBACK`）。`v3` 相比 `v2` 在所有场景上均将触发次数砍半、彻底消除标准集退化并在强接近偏移上获得 **4.5×** 提升；同时再次印证低摩擦翻倒（`grasp_slip`）等 OOD 接触难题需通过沉淀轨迹清单（`manifest.jsonl`）交由下游 **模型层 LoRA / RECAP 后训练**（`scripts/run_lora_finetune.sh`）解决。
 
 ### 3.4 诊断关键帧可视化样例（4 帧时序连环画）
 
