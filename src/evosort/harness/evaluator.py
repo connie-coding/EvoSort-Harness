@@ -18,10 +18,10 @@ class ExecutionMonitor:
 
     def __init__(
         self,
-        stagnation_window: int = 45,
-        stagnation_eef_thresh: float = 0.012,
-        min_step_before_trigger: int = 75,
-        min_grasp_confirm_steps: int = 5,
+        stagnation_window: int = 40,
+        stagnation_eef_thresh: float = 0.015,
+        min_step_before_trigger: int = 155,
+        min_grasp_confirm_steps: int = 6,
     ) -> None:
         self.stagnation_window = stagnation_window
         self.stagnation_eef_thresh = stagnation_eef_thresh
@@ -113,6 +113,16 @@ class ExecutionMonitor:
                     True,
                     FailureType.TIMEOUT,
                     f"Policy stagnated at step {cur.step}: EEF displacement={max_disp:.4f}m over {self.stagnation_window} steps.",
+                )
+
+        # 3. Overtime empty-handed check: well past nominal ~135-step completion with no active grasp
+        if cur.step >= max(165, self.min_step_before_trigger + 10) and len(telemetry) >= 60:
+            if not any(t.is_grasping_heuristic for t in telemetry[-60:]):
+                self._last_trigger_step = cur.step
+                return (
+                    True,
+                    FailureType.TIMEOUT,
+                    f"Overtime empty-handed drift at step {cur.step} (no grasp in last 60 steps).",
                 )
 
         return False, FailureType.NONE, ""

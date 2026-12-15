@@ -27,13 +27,25 @@ fault_suites:
 
   execution_perturbation:
     name: "execution_perturbation"
-    description: "Simulates cluttered sorting collision / calibration drift via wrist jitter and action noise."
+    description: "Simulates mild calibration drift via wrist jitter and action noise."
     friction_scale: 0.75
     action_noise_std: 0.06
     mid_episode_slip_step: null
     mid_episode_slip_duration: 0
     initial_eef_jitter: 0.04
     max_steps_override: 320
+
+  approach_deflection:
+    name: "approach_deflection"
+    description: "Simulates strong initial approach collision/deflection pushing the arm off-course before grasp."
+    friction_scale: 0.9
+    action_noise_std: 0.04
+    mid_episode_slip_step: null
+    mid_episode_slip_duration: 0
+    initial_eef_jitter: 0.05
+    initial_drift_bias: [0.45, -0.45, 0.15]
+    initial_drift_steps: 28
+    max_steps_override: 420
 
   compound_stress:
     name: "compound_stress"

@@ -1,0 +1,1878 @@
+{
+  "metadata": {
+    "policy_type": "smolvla",
+    "pretrained": "lerobot/smolvla_libero",
+    "suite": "libero_object",
+    "task_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "episodes_per_task": 5,
+    "fault": "approach_deflection",
+    "mode": "harness",
+    "vlm_backend": "telemetry_hybrid"
+  },
+  "metrics": {
+    "suite_label": "harness_approach_deflection_libero_object",
+    "num_episodes": 50,
+    "success_count": 9,
+    "success_rate": 0.18,
+    "avg_steps_success": 292.0,
+    "recovery_triggers": 47,
+    "recovered_count": 6,
+    "failure_breakdown": {
+      "GRASP_SLIP": 14,
+      "PLACEMENT_OFFSET": 27
+    },
+    "fix_layer_breakdown": {
+      "HYBRID_HARNESS_AND_MODEL": 14,
+      "HARNESS_RETRY_RESET": 27
+    }
+  },
+  "episodes": [
+    {
+      "episode_id": "harness_approach_deflection_libero_object_t0_s0",
+      "suite": "libero_object",
+      "task_id": 0,
+      "task_name": "pick_up_the_alphabet_soup_and_place_it_in_the_basket",
+      "instruction": "pick up the alphabet soup and place it in the basket",
+      "fault_name": "approach_deflection",
+      "mode": "harness",
+      "success": true,
+      "total_steps": 321,
+      "elapsed_sec": 15.93,
+      "num_recoveries_triggered": 1,
+      "recovered_from_failure": true,
+      "diagnosis": null,
+      "recovery_history": [
+        {
+          "strategy": "reset_and_retry",
+          "trigger_step": 178,
+          "new_instruction": "pick up the alphabet soup and place it in the basket",
+          "reset_steps": 18,
+          "reason": "Detected grasp slip/drop around step 177 (empty closed gripper width=0.0010m after lift). -> Grasp slip detected: lift arm safely, open gripper, flush VLA chunk queue, and re-grasp."
+        }
+      ],
+      "video_path": null,
+      "keyframe_strip_path": "results/exp_v5_v3_50ep/keyframes/harness_approach_deflection_libero_object_t0_s0_strip.png",
+      "advantage_tag": "positive_recovery",
+      "curated_for_finetune": true,
+      "extra_metrics": {}
+    },
+    {
+      "episode_id": "harness_approach_deflection_libero_object_t0_s1",
+      "suite": "libero_object",
+      "task_id": 0,
+      "task_name": "pick_up_the_alphabet_soup_and_place_it_in_the_basket",
+      "instruction": "pick up the alphabet soup and place it in the basket",
+      "fault_name": "approach_deflection",
+      "mode": "harness",
+      "success": true,
+      "total_steps": 295,
+      "elapsed_sec": 13.15,
+      "num_recoveries_triggered": 1,
+      "recovered_from_failure": true,
+      "diagnosis": null,
+      "recovery_history": [
+        {
+          "strategy": "reset_and_retry",
+          "trigger_step": 159,
+          "new_instruction": "pick up the alphabet soup and place it in the basket",
+          "reset_steps": 18,
+          "reason": "Detected grasp slip/drop around step 158 (empty closed gripper width=0.0010m after lift). -> Grasp slip detected: lift arm safely, open gripper, flush VLA chunk queue, and re-grasp."
+        }
+      ],
+      "video_path": null,
+      "keyframe_strip_path": "results/exp_v5_v3_50ep/keyframes/harness_approach_deflection_libero_object_t0_s1_strip.png",
+      "advantage_tag": "positive_recovery",
+      "curated_for_finetune": true,
+      "extra_metrics": {}
+    },
+    {
+      "episode_id": "harness_approach_deflection_libero_object_t0_s2",
+      "suite": "libero_object",
+      "task_id": 0,
+      "task_name": "pick_up_the_alphabet_soup_and_place_it_in_the_basket",
+      "instruction": "pick up the alphabet soup and place it in the basket",
+      "fault_name": "approach_deflection",
+      "mode": "harness",
+      "success": false,
+      "total_steps": 420,
+      "elapsed_sec": 18.21,
+      "num_recoveries_triggered": 1,
+      "recovered_from_failure": false,
+      "diagnosis": {
+        "failure_type": "GRASP_SLIP",
+        "failure_step": 392,
+        "confidence": 0.75,
+        "root_cause": "Telemetry analysis classified episode failure as GRASP_SLIP near step 392.",
+        "visual_evidence": "Saved 4-frame chronological strip for inspection.",
+        "telemetry_evidence": "steps=420, grasped_steps=66 (first=55, last=392), eef_path_len=3.19m, max_z=0.282m, final_z=0.076m, avg_action_norm=0.58",
+        "recommended_fix_layer": "HYBRID_HARNESS_AND_MODEL",
+        "suggested_subgoal": "carefully re-approach and pick up the alphabet soup and place it in the basket",
+        "diagnostician_backend": "telemetry_hybrid"
+      },
+      "recovery_history": [
+        {
+          "strategy": "reset_and_retry",
+          "trigger_step": 169,
+          "new_instruction": "pick up the alphabet soup and place it in the basket",
+          "reset_steps": 18,
+          "reason": "Detected grasp slip/drop around step 168 (empty closed gripper width=0.0010m after lift). -> Grasp slip detected: lift arm safely, open gripper, flush VLA chunk queue, and re-grasp."
+        }
+      ],
+      "video_path": null,
+      "keyframe_strip_path": "results/exp_v5_v3_50ep/keyframes/harness_approach_deflection_libero_object_t0_s2_strip.png",
+      "advantage_tag": "negative",
+      "curated_for_finetune": false,
+      "extra_metrics": {}
+    },
+    {
+      "episode_id": "harness_approach_deflection_libero_object_t0_s3",
+      "suite": "libero_object",
+      "task_id": 0,
+      "task_name": "pick_up_the_alphabet_soup_and_place_it_in_the_basket",
+      "instruction": "pick up the alphabet soup and place it in the basket",
+      "fault_name": "approach_deflection",
+      "mode": "harness",
+      "success": false,
+      "total_steps": 420,
+      "elapsed_sec": 18.28,
+      "num_recoveries_triggered": 1,
+      "recovered_from_failure": false,
+      "diagnosis": {
+        "failure_type": "PLACEMENT_OFFSET",
+        "failure_step": 417,
+        "confidence": 0.75,
+        "root_cause": "Telemetry analysis classified episode failure as PLACEMENT_OFFSET near step 417.",
+        "visual_evidence": "Saved 4-frame chronological strip for inspection.",
+        "telemetry_evidence": "steps=420, grasped_steps=69 (first=53, last=417), eef_path_len=3.28m, max_z=0.273m, final_z=0.045m, avg_action_norm=0.62",
+        "recommended_fix_layer": "HARNESS_RETRY_RESET",
+        "suggested_subgoal": "carefully re-approach and pick up the alphabet soup and place it in the basket",
+        "diagnostician_backend": "telemetry_hybrid"
+      },
+      "recovery_history": [
+        {
+          "strategy": "reset_and_retry",
+          "trigger_step": 179,
+          "new_instruction": "pick up the alphabet soup and place it in the basket",
+          "reset_steps": 18,
+          "reason": "Detected grasp slip/drop around step 178 (empty closed gripper width=0.0010m after lift). -> Grasp slip detected: lift arm safely, open gripper, flush VLA chunk queue, and re-grasp."
+        }
+      ],
+      "video_path": null,
+      "keyframe_strip_path": "results/exp_v5_v3_50ep/keyframes/harness_approach_deflection_libero_object_t0_s3_strip.png",
+      "advantage_tag": "negative",
+      "curated_for_finetune": false,
+      "extra_metrics": {}
+    },
+    {
+      "episode_id": "harness_approach_deflection_libero_object_t0_s4",
+      "suite": "libero_object",
+      "task_id": 0,
+      "task_name": "pick_up_the_alphabet_soup_and_place_it_in_the_basket",
+      "instruction": "pick up the alphabet soup and place it in the basket",
+      "fault_name": "approach_deflection",
+      "mode": "harness",
+      "success": false,
+      "total_steps": 420,
+      "elapsed_sec": 18.83,
+      "num_recoveries_triggered": 1,
+      "recovered_from_failure": false,
+      "diagnosis": {
+        "failure_type": "PLACEMENT_OFFSET",
+        "failure_step": 416,
+        "confidence": 0.75,
+        "root_cause": "Telemetry analysis classified episode failure as PLACEMENT_OFFSET near step 416.",
+        "visual_evidence": "Saved 4-frame chronological strip for inspection.",
+        "telemetry_evidence": "steps=420, grasped_steps=59 (first=56, last=416), eef_path_len=2.91m, max_z=0.291m, final_z=0.143m, avg_action_norm=0.58",
+        "recommended_fix_layer": "HARNESS_RETRY_RESET",
+        "suggested_subgoal": "carefully re-approach and pick up the alphabet soup and place it in the basket",
+        "diagnostician_backend": "telemetry_hybrid"
+      },
+      "recovery_history": [
+        {
+          "strategy": "reset_and_retry",
+          "trigger_step": 191,
+          "new_instruction": "pick up the alphabet soup and place it in the basket",
+          "reset_steps": 18,
+          "reason": "Detected grasp slip/drop around step 190 (empty closed gripper width=0.0010m after lift). -> Grasp slip detected: lift arm safely, open gripper, flush VLA chunk queue, and re-grasp."
+        }
+      ],
+      "video_path": null,
+      "keyframe_strip_path": "results/exp_v5_v3_50ep/keyframes/harness_approach_deflection_libero_object_t0_s4_strip.png",
+      "advantage_tag": "negative",
+      "curated_for_finetune": false,
+      "extra_metrics": {}
+    },
+    {
+      "episode_id": "harness_approach_deflection_libero_object_t1_s0",
+      "suite": "libero_object",
+      "task_id": 1,
+      "task_name": "pick_up_the_cream_cheese_and_place_it_in_the_basket",
+      "instruction": "pick up the cream cheese and place it in the basket",
+      "fault_name": "approach_deflection",
+      "mode": "harness",
+      "success": false,
+      "total_steps": 420,
+      "elapsed_sec": 18.98,
+      "num_recoveries_triggered": 1,
+      "recovered_from_failure": false,
+      "diagnosis": {
+        "failure_type": "GRASP_SLIP",
+        "failure_step": 390,
+        "confidence": 0.75,
+        "root_cause": "Telemetry analysis classified episode failure as GRASP_SLIP near step 390.",
+        "visual_evidence": "Saved 4-frame chronological strip for inspection.",
+        "telemetry_evidence": "steps=420, grasped_steps=89 (first=69, last=390), eef_path_len=2.01m, max_z=0.272m, final_z=0.013m, avg_action_norm=0.45",
+        "recommended_fix_layer": "HYBRID_HARNESS_AND_MODEL",
+        "suggested_subgoal": "carefully re-approach and pick up the cream cheese and place it in the basket",
+        "diagnostician_backend": "telemetry_hybrid"
+      },
+      "recovery_history": [
+        {
+          "strategy": "reset_and_retry",
+          "trigger_step": 203,
+          "new_instruction": "pick up the cream cheese and place it in the basket",
+          "reset_steps": 18,
+          "reason": "Detected grasp slip/drop around step 202 (empty closed gripper width=0.0013m after lift). -> Grasp slip detected: lift arm safely, open gripper, flush VLA chunk queue, and re-grasp."
+        }
+      ],
+      "video_path": null,
+      "keyframe_strip_path": "results/exp_v5_v3_50ep/keyframes/harness_approach_deflection_libero_object_t1_s0_strip.png",
+      "advantage_tag": "negative",
+      "curated_for_finetune": false,
+      "extra_metrics": {}
+    },
+    {
+      "episode_id": "harness_approach_deflection_libero_object_t1_s1",
+      "suite": "libero_object",
+      "task_id": 1,
+      "task_name": "pick_up_the_cream_cheese_and_place_it_in_the_basket",
+      "instruction": "pick up the cream cheese and place it in the basket",
+      "fault_name": "approach_deflection",
+      "mode": "harness",
+      "success": false,
+      "total_steps": 420,
+      "elapsed_sec": 18.53,
+      "num_recoveries_triggered": 1,
+      "recovered_from_failure": false,
+      "diagnosis": {
+        "failure_type": "PLACEMENT_OFFSET",
+        "failure_step": 417,
+        "confidence": 0.75,
+        "root_cause": "Telemetry analysis classified episode failure as PLACEMENT_OFFSET near step 417.",
+        "visual_evidence": "Saved 4-frame chronological strip for inspection.",
+        "telemetry_evidence": "steps=420, grasped_steps=121 (first=52, last=417), eef_path_len=2.90m, max_z=0.349m, final_z=0.044m, avg_action_norm=0.57",
+        "recommended_fix_layer": "HARNESS_RETRY_RESET",
+        "suggested_subgoal": "carefully re-approach and pick up the cream cheese and place it in the basket",
+        "diagnostician_backend": "telemetry_hybrid"
+      },
+      "recovery_history": [
+        {
+          "strategy": "reset_and_retry",
+          "trigger_step": 201,
+          "new_instruction": "pick up the cream cheese and place it in the basket",
+          "reset_steps": 18,
+          "reason": "Overtime empty-handed drift at step 200 (no grasp in last 60 steps). -> TIMEOUT detected (attempt #1): reset wrist pose and retry."
+        }
+      ],
+      "video_path": null,
+      "keyframe_strip_path": "results/exp_v5_v3_50ep/keyframes/harness_approach_deflection_libero_object_t1_s1_strip.png",
+      "advantage_tag": "negative",
+      "curated_for_finetune": false,
+      "extra_metrics": {}
+    },
+    {
+      "episode_id": "harness_approach_deflection_libero_object_t1_s2",
+      "suite": "libero_object",
+      "task_id": 1,
+      "task_name": "pick_up_the_cream_cheese_and_place_it_in_the_basket",
+      "instruction": "pick up the cream cheese and place it in the basket",
+      "fault_name": "approach_deflection",
+      "mode": "harness",
+      "success": false,
+      "total_steps": 420,
+      "elapsed_sec": 19.18,
+      "num_recoveries_triggered": 1,
+      "recovered_from_failure": false,
+      "diagnosis": {
+        "failure_type": "PLACEMENT_OFFSET",
+        "failure_step": 419,
+        "confidence": 0.75,
+        "root_cause": "Telemetry analysis classified episode failure as PLACEMENT_OFFSET near step 419.",
+        "visual_evidence": "Saved 4-frame chronological strip for inspection.",
+        "telemetry_evidence": "steps=420, grasped_steps=125 (first=51, last=419), eef_path_len=2.84m, max_z=0.338m, final_z=0.170m, avg_action_norm=0.53",
+        "recommended_fix_layer": "HARNESS_RETRY_RESET",
+        "suggested_subgoal": "carefully re-approach and pick up the cream cheese and place it in the basket",
+        "diagnostician_backend": "telemetry_hybrid"
+      },
+      "recovery_history": [
+        {
+          "strategy": "reset_and_retry",
+          "trigger_step": 263,
+          "new_instruction": "pick up the cream cheese and place it in the basket",
+          "reset_steps": 18,
+          "reason": "Overtime empty-handed drift at step 262 (no grasp in last 60 steps). -> TIMEOUT detected (attempt #1): reset wrist pose and retry."
+        }
+      ],
+      "video_path": null,
+      "keyframe_strip_path": "results/exp_v5_v3_50ep/keyframes/harness_approach_deflection_libero_object_t1_s2_strip.png",
+      "advantage_tag": "negative",
+      "curated_for_finetune": false,
+      "extra_metrics": {}
+    },
+    {
+      "episode_id": "harness_approach_deflection_libero_object_t1_s3",
+      "suite": "libero_object",
+      "task_id": 1,
+      "task_name": "pick_up_the_cream_cheese_and_place_it_in_the_basket",
+      "instruction": "pick up the cream cheese and place it in the basket",
+      "fault_name": "approach_deflection",
+      "mode": "harness",
+      "success": false,
+      "total_steps": 420,
+      "elapsed_sec": 19.0,
+      "num_recoveries_triggered": 1,
+      "recovered_from_failure": false,
+      "diagnosis": {
+        "failure_type": "PLACEMENT_OFFSET",
+        "failure_step": 413,
+        "confidence": 0.75,
+        "root_cause": "Telemetry analysis classified episode failure as PLACEMENT_OFFSET near step 413.",
+        "visual_evidence": "Saved 4-frame chronological strip for inspection.",
+        "telemetry_evidence": "steps=420, grasped_steps=58 (first=75, last=413), eef_path_len=1.88m, max_z=0.271m, final_z=0.124m, avg_action_norm=0.50",
+        "recommended_fix_layer": "HARNESS_RETRY_RESET",
+        "suggested_subgoal": "carefully re-approach and pick up the cream cheese and place it in the basket",
+        "diagnostician_backend": "telemetry_hybrid"
+      },
+      "recovery_history": [
+        {
+          "strategy": "reset_and_retry",
+          "trigger_step": 231,
+          "new_instruction": "pick up the cream cheese and place it in the basket",
+          "reset_steps": 18,
+          "reason": "Detected grasp slip/drop around step 230 (empty closed gripper width=0.0018m after lift). -> Grasp slip detected: lift arm safely, open gripper, flush VLA chunk queue, and re-grasp."
+        }
+      ],
+      "video_path": null,
+      "keyframe_strip_path": "results/exp_v5_v3_50ep/keyframes/harness_approach_deflection_libero_object_t1_s3_strip.png",
+      "advantage_tag": "negative",
+      "curated_for_finetune": false,
+      "extra_metrics": {}
+    },
+    {
+      "episode_id": "harness_approach_deflection_libero_object_t1_s4",
+      "suite": "libero_object",
+      "task_id": 1,
+      "task_name": "pick_up_the_cream_cheese_and_place_it_in_the_basket",
+      "instruction": "pick up the cream cheese and place it in the basket",
+      "fault_name": "approach_deflection",
+      "mode": "harness",
+      "success": false,
+      "total_steps": 420,
+      "elapsed_sec": 18.64,
+      "num_recoveries_triggered": 1,
+      "recovered_from_failure": false,
+      "diagnosis": {
+        "failure_type": "PLACEMENT_OFFSET",
+        "failure_step": 397,
+        "confidence": 0.75,
+        "root_cause": "Telemetry analysis classified episode failure as PLACEMENT_OFFSET near step 397.",
+        "visual_evidence": "Saved 4-frame chronological strip for inspection.",
+        "telemetry_evidence": "steps=420, grasped_steps=147 (first=51, last=397), eef_path_len=2.51m, max_z=0.353m, final_z=0.132m, avg_action_norm=0.52",
+        "recommended_fix_layer": "HARNESS_RETRY_RESET",
+        "suggested_subgoal": "carefully re-approach and pick up the cream cheese and place it in the basket",
+        "diagnostician_backend": "telemetry_hybrid"
+      },
+      "recovery_history": [
+        {
+          "strategy": "reset_and_retry",
+          "trigger_step": 334,
+          "new_instruction": "pick up the cream cheese and place it in the basket",
+          "reset_steps": 18,
+          "reason": "Overtime empty-handed drift at step 333 (no grasp in last 60 steps). -> TIMEOUT detected (attempt #1): reset wrist pose and retry."
+        }
+      ],
+      "video_path": null,
+      "keyframe_strip_path": "results/exp_v5_v3_50ep/keyframes/harness_approach_deflection_libero_object_t1_s4_strip.png",
+      "advantage_tag": "negative",
+      "curated_for_finetune": false,
+      "extra_metrics": {}
+    },
+    {
+      "episode_id": "harness_approach_deflection_libero_object_t2_s0",
+      "suite": "libero_object",
+      "task_id": 2,
+      "task_name": "pick_up_the_salad_dressing_and_place_it_in_the_basket",
+      "instruction": "pick up the salad dressing and place it in the basket",
+      "fault_name": "approach_deflection",
+      "mode": "harness",
+      "success": true,
+      "total_steps": 229,
+      "elapsed_sec": 10.65,
+      "num_recoveries_triggered": 0,
+      "recovered_from_failure": false,
+      "diagnosis": null,
+      "recovery_history": [],
+      "video_path": null,
+      "keyframe_strip_path": null,
+      "advantage_tag": "positive",
+      "curated_for_finetune": true,
+      "extra_metrics": {}
+    },
+    {
+      "episode_id": "harness_approach_deflection_libero_object_t2_s1",
+      "suite": "libero_object",
+      "task_id": 2,
+      "task_name": "pick_up_the_salad_dressing_and_place_it_in_the_basket",
+      "instruction": "pick up the salad dressing and place it in the basket",
+      "fault_name": "approach_deflection",
+      "mode": "harness",
+      "success": false,
+      "total_steps": 420,
+      "elapsed_sec": 18.73,
+      "num_recoveries_triggered": 1,
+      "recovered_from_failure": false,
+      "diagnosis": {
+        "failure_type": "GRASP_SLIP",
+        "failure_step": 393,
+        "confidence": 0.75,
+        "root_cause": "Telemetry analysis classified episode failure as GRASP_SLIP near step 393.",
+        "visual_evidence": "Saved 4-frame chronological strip for inspection.",
+        "telemetry_evidence": "steps=420, grasped_steps=116 (first=59, last=393), eef_path_len=2.74m, max_z=0.328m, final_z=0.133m, avg_action_norm=0.50",
+        "recommended_fix_layer": "HYBRID_HARNESS_AND_MODEL",
+        "suggested_subgoal": "carefully re-approach and pick up the salad dressing and place it in the basket",
+        "diagnostician_backend": "telemetry_hybrid"
+      },
+      "recovery_history": [
+        {
+          "strategy": "reset_and_retry",
+          "trigger_step": 258,
+          "new_instruction": "pick up the salad dressing and place it in the basket",
+          "reset_steps": 18,
+          "reason": "Overtime empty-handed drift at step 257 (no grasp in last 60 steps). -> TIMEOUT detected (attempt #1): reset wrist pose and retry."
+        }
+      ],
+      "video_path": null,
+      "keyframe_strip_path": "results/exp_v5_v3_50ep/keyframes/harness_approach_deflection_libero_object_t2_s1_strip.png",
+      "advantage_tag": "negative",
+      "curated_for_finetune": false,
+      "extra_metrics": {}
+    },
+    {
+      "episode_id": "harness_approach_deflection_libero_object_t2_s2",
+      "suite": "libero_object",
+      "task_id": 2,
+      "task_name": "pick_up_the_salad_dressing_and_place_it_in_the_basket",
+      "instruction": "pick up the salad dressing and place it in the basket",
+      "fault_name": "approach_deflection",
+      "mode": "harness",
+      "success": false,
+      "total_steps": 420,
+      "elapsed_sec": 18.15,
+      "num_recoveries_triggered": 1,
+      "recovered_from_failure": false,
+      "diagnosis": {
+        "failure_type": "GRASP_SLIP",
+        "failure_step": 383,
+        "confidence": 0.75,
+        "root_cause": "Telemetry analysis classified episode failure as GRASP_SLIP near step 383.",
+        "visual_evidence": "Saved 4-frame chronological strip for inspection.",
+        "telemetry_evidence": "steps=420, grasped_steps=45 (first=59, last=383), eef_path_len=2.46m, max_z=0.266m, final_z=0.136m, avg_action_norm=0.46",
+        "recommended_fix_layer": "HYBRID_HARNESS_AND_MODEL",
+        "suggested_subgoal": "carefully re-approach and pick up the salad dressing and place it in the basket",
+        "diagnostician_backend": "telemetry_hybrid"
+      },
+      "recovery_history": [
+        {
+          "strategy": "reset_and_retry",
+          "trigger_step": 172,
+          "new_instruction": "pick up the salad dressing and place it in the basket",
+          "reset_steps": 18,
+          "reason": "Detected grasp slip/drop around step 171 (empty closed gripper width=0.0010m after lift). -> Grasp slip detected: lift arm safely, open gripper, flush VLA chunk queue, and re-grasp."
+        }
+      ],
+      "video_path": null,
+      "keyframe_strip_path": "results/exp_v5_v3_50ep/keyframes/harness_approach_deflection_libero_object_t2_s2_strip.png",
+      "advantage_tag": "negative",
+      "curated_for_finetune": false,
+      "extra_metrics": {}
+    },
+    {
+      "episode_id": "harness_approach_deflection_libero_object_t2_s3",
+      "suite": "libero_object",
+      "task_id": 2,
+      "task_name": "pick_up_the_salad_dressing_and_place_it_in_the_basket",
+      "instruction": "pick up the salad dressing and place it in the basket",
+      "fault_name": "approach_deflection",
+      "mode": "harness",
+      "success": false,
+      "total_steps": 420,
+      "elapsed_sec": 18.75,
+      "num_recoveries_triggered": 1,
+      "recovered_from_failure": false,
+      "diagnosis": {
+        "failure_type": "PLACEMENT_OFFSET",
+        "failure_step": 414,
+        "confidence": 0.75,
+        "root_cause": "Telemetry analysis classified episode failure as PLACEMENT_OFFSET near step 414.",
+        "visual_evidence": "Saved 4-frame chronological strip for inspection.",
+        "telemetry_evidence": "steps=420, grasped_steps=61 (first=57, last=414), eef_path_len=2.59m, max_z=0.268m, final_z=0.098m, avg_action_norm=0.47",
+        "recommended_fix_layer": "HARNESS_RETRY_RESET",
+        "suggested_subgoal": "carefully re-approach and pick up the salad dressing and place it in the basket",
+        "diagnostician_backend": "telemetry_hybrid"
+      },
+      "recovery_history": [
+        {
+          "strategy": "reset_and_retry",
+          "trigger_step": 193,
+          "new_instruction": "pick up the salad dressing and place it in the basket",
+          "reset_steps": 18,
+          "reason": "Detected grasp slip/drop around step 192 (empty closed gripper width=0.0010m after lift). -> Grasp slip detected: lift arm safely, open gripper, flush VLA chunk queue, and re-grasp."
+        }
+      ],
+      "video_path": null,
+      "keyframe_strip_path": "results/exp_v5_v3_50ep/keyframes/harness_approach_deflection_libero_object_t2_s3_strip.png",
+      "advantage_tag": "negative",
+      "curated_for_finetune": false,
+      "extra_metrics": {}
+    },
+    {
+      "episode_id": "harness_approach_deflection_libero_object_t2_s4",
+      "suite": "libero_object",
+      "task_id": 2,
+      "task_name": "pick_up_the_salad_dressing_and_place_it_in_the_basket",
+      "instruction": "pick up the salad dressing and place it in the basket",
+      "fault_name": "approach_deflection",
+      "mode": "harness",
+      "success": false,
+      "total_steps": 420,
+      "elapsed_sec": 18.15,
+      "num_recoveries_triggered": 1,
+      "recovered_from_failure": false,
+      "diagnosis": {
+        "failure_type": "GRASP_SLIP",
+        "failure_step": 385,
+        "confidence": 0.75,
+        "root_cause": "Telemetry analysis classified episode failure as GRASP_SLIP near step 385.",
+        "visual_evidence": "Saved 4-frame chronological strip for inspection.",
+        "telemetry_evidence": "steps=420, grasped_steps=59 (first=59, last=385), eef_path_len=2.58m, max_z=0.254m, final_z=0.123m, avg_action_norm=0.47",
+        "recommended_fix_layer": "HYBRID_HARNESS_AND_MODEL",
+        "suggested_subgoal": "carefully re-approach and pick up the salad dressing and place it in the basket",
+        "diagnostician_backend": "telemetry_hybrid"
+      },
+      "recovery_history": [
+        {
+          "strategy": "reset_and_retry",
+          "trigger_step": 158,
+          "new_instruction": "pick up the salad dressing and place it in the basket",
+          "reset_steps": 18,
+          "reason": "Detected grasp slip/drop around step 157 (empty closed gripper width=0.0010m after lift). -> Grasp slip detected: lift arm safely, open gripper, flush VLA chunk queue, and re-grasp."
+        }
+      ],
+      "video_path": null,
+      "keyframe_strip_path": "results/exp_v5_v3_50ep/keyframes/harness_approach_deflection_libero_object_t2_s4_strip.png",
+      "advantage_tag": "negative",
+      "curated_for_finetune": false,
+      "extra_metrics": {}
+    },
+    {
+      "episode_id": "harness_approach_deflection_libero_object_t3_s0",
+      "suite": "libero_object",
+      "task_id": 3,
+      "task_name": "pick_up_the_bbq_sauce_and_place_it_in_the_basket",
+      "instruction": "pick up the bbq sauce and place it in the basket",
+      "fault_name": "approach_deflection",
+      "mode": "harness",
+      "success": false,
+      "total_steps": 420,
+      "elapsed_sec": 18.87,
+      "num_recoveries_triggered": 1,
+      "recovered_from_failure": false,
+      "diagnosis": {
+        "failure_type": "GRASP_SLIP",
+        "failure_step": 370,
+        "confidence": 0.75,
+        "root_cause": "Telemetry analysis classified episode failure as GRASP_SLIP near step 370.",
+        "visual_evidence": "Saved 4-frame chronological strip for inspection.",
+        "telemetry_evidence": "steps=420, grasped_steps=106 (first=57, last=370), eef_path_len=2.37m, max_z=0.362m, final_z=0.083m, avg_action_norm=0.44",
+        "recommended_fix_layer": "HYBRID_HARNESS_AND_MODEL",
+        "suggested_subgoal": "carefully re-approach and pick up the bbq sauce and place it in the basket",
+        "diagnostician_backend": "telemetry_hybrid"
+      },
+      "recovery_history": [
+        {
+          "strategy": "reset_and_retry",
+          "trigger_step": 213,
+          "new_instruction": "pick up the bbq sauce and place it in the basket",
+          "reset_steps": 18,
+          "reason": "Overtime empty-handed drift at step 212 (no grasp in last 60 steps). -> TIMEOUT detected (attempt #1): reset wrist pose and retry."
+        }
+      ],
+      "video_path": null,
+      "keyframe_strip_path": "results/exp_v5_v3_50ep/keyframes/harness_approach_deflection_libero_object_t3_s0_strip.png",
+      "advantage_tag": "negative",
+      "curated_for_finetune": false,
+      "extra_metrics": {}
+    },
+    {
+      "episode_id": "harness_approach_deflection_libero_object_t3_s1",
+      "suite": "libero_object",
+      "task_id": 3,
+      "task_name": "pick_up_the_bbq_sauce_and_place_it_in_the_basket",
+      "instruction": "pick up the bbq sauce and place it in the basket",
+      "fault_name": "approach_deflection",
+      "mode": "harness",
+      "success": false,
+      "total_steps": 420,
+      "elapsed_sec": 18.23,
+      "num_recoveries_triggered": 1,
+      "recovered_from_failure": false,
+      "diagnosis": {
+        "failure_type": "PLACEMENT_OFFSET",
+        "failure_step": 410,
+        "confidence": 0.75,
+        "root_cause": "Telemetry analysis classified episode failure as PLACEMENT_OFFSET near step 410.",
+        "visual_evidence": "Saved 4-frame chronological strip for inspection.",
+        "telemetry_evidence": "steps=420, grasped_steps=54 (first=57, last=410), eef_path_len=2.11m, max_z=0.260m, final_z=0.083m, avg_action_norm=0.39",
+        "recommended_fix_layer": "HARNESS_RETRY_RESET",
+        "suggested_subgoal": "carefully re-approach and pick up the bbq sauce and place it in the basket",
+        "diagnostician_backend": "telemetry_hybrid"
+      },
+      "recovery_history": [
+        {
+          "strategy": "reset_and_retry",
+          "trigger_step": 170,
+          "new_instruction": "pick up the bbq sauce and place it in the basket",
+          "reset_steps": 18,
+          "reason": "Detected grasp slip/drop around step 169 (empty closed gripper width=0.0010m after lift). -> Grasp slip detected: lift arm safely, open gripper, flush VLA chunk queue, and re-grasp."
+        }
+      ],
+      "video_path": null,
+      "keyframe_strip_path": "results/exp_v5_v3_50ep/keyframes/harness_approach_deflection_libero_object_t3_s1_strip.png",
+      "advantage_tag": "negative",
+      "curated_for_finetune": false,
+      "extra_metrics": {}
+    },
+    {
+      "episode_id": "harness_approach_deflection_libero_object_t3_s2",
+      "suite": "libero_object",
+      "task_id": 3,
+      "task_name": "pick_up_the_bbq_sauce_and_place_it_in_the_basket",
+      "instruction": "pick up the bbq sauce and place it in the basket",
+      "fault_name": "approach_deflection",
+      "mode": "harness",
+      "success": false,
+      "total_steps": 420,
+      "elapsed_sec": 18.78,
+      "num_recoveries_triggered": 1,
+      "recovered_from_failure": false,
+      "diagnosis": {
+        "failure_type": "GRASP_SLIP",
+        "failure_step": 382,
+        "confidence": 0.75,
+        "root_cause": "Telemetry analysis classified episode failure as GRASP_SLIP near step 382.",
+        "visual_evidence": "Saved 4-frame chronological strip for inspection.",
+        "telemetry_evidence": "steps=420, grasped_steps=129 (first=50, last=382), eef_path_len=2.29m, max_z=0.332m, final_z=0.092m, avg_action_norm=0.45",
+        "recommended_fix_layer": "HYBRID_HARNESS_AND_MODEL",
+        "suggested_subgoal": "carefully re-approach and pick up the bbq sauce and place it in the basket",
+        "diagnostician_backend": "telemetry_hybrid"
+      },
+      "recovery_history": [
+        {
+          "strategy": "reset_and_retry",
+          "trigger_step": 242,
+          "new_instruction": "pick up the bbq sauce and place it in the basket",
+          "reset_steps": 18,
+          "reason": "Overtime empty-handed drift at step 241 (no grasp in last 60 steps). -> TIMEOUT detected (attempt #1): reset wrist pose and retry."
+        }
+      ],
+      "video_path": null,
+      "keyframe_strip_path": "results/exp_v5_v3_50ep/keyframes/harness_approach_deflection_libero_object_t3_s2_strip.png",
+      "advantage_tag": "negative",
+      "curated_for_finetune": false,
+      "extra_metrics": {}
+    },
+    {
+      "episode_id": "harness_approach_deflection_libero_object_t3_s3",
+      "suite": "libero_object",
+      "task_id": 3,
+      "task_name": "pick_up_the_bbq_sauce_and_place_it_in_the_basket",
+      "instruction": "pick up the bbq sauce and place it in the basket",
+      "fault_name": "approach_deflection",
+      "mode": "harness",
+      "success": false,
+      "total_steps": 420,
+      "elapsed_sec": 18.23,
+      "num_recoveries_triggered": 1,
+      "recovered_from_failure": false,
+      "diagnosis": {
+        "failure_type": "PLACEMENT_OFFSET",
+        "failure_step": 402,
+        "confidence": 0.75,
+        "root_cause": "Telemetry analysis classified episode failure as PLACEMENT_OFFSET near step 402.",
+        "visual_evidence": "Saved 4-frame chronological strip for inspection.",
+        "telemetry_evidence": "steps=420, grasped_steps=108 (first=57, last=402), eef_path_len=2.51m, max_z=0.370m, final_z=0.117m, avg_action_norm=0.45",
+        "recommended_fix_layer": "HARNESS_RETRY_RESET",
+        "suggested_subgoal": "carefully re-approach and pick up the bbq sauce and place it in the basket",
+        "diagnostician_backend": "telemetry_hybrid"
+      },
+      "recovery_history": [
+        {
+          "strategy": "reset_and_retry",
+          "trigger_step": 204,
+          "new_instruction": "pick up the bbq sauce and place it in the basket",
+          "reset_steps": 18,
+          "reason": "Overtime empty-handed drift at step 203 (no grasp in last 60 steps). -> TIMEOUT detected (attempt #1): reset wrist pose and retry."
+        }
+      ],
+      "video_path": null,
+      "keyframe_strip_path": "results/exp_v5_v3_50ep/keyframes/harness_approach_deflection_libero_object_t3_s3_strip.png",
+      "advantage_tag": "negative",
+      "curated_for_finetune": false,
+      "extra_metrics": {}
+    },
+    {
+      "episode_id": "harness_approach_deflection_libero_object_t3_s4",
+      "suite": "libero_object",
+      "task_id": 3,
+      "task_name": "pick_up_the_bbq_sauce_and_place_it_in_the_basket",
+      "instruction": "pick up the bbq sauce and place it in the basket",
+      "fault_name": "approach_deflection",
+      "mode": "harness",
+      "success": true,
+      "total_steps": 362,
+      "elapsed_sec": 15.71,
+      "num_recoveries_triggered": 1,
+      "recovered_from_failure": true,
+      "diagnosis": null,
+      "recovery_history": [
+        {
+          "strategy": "reset_and_retry",
+          "trigger_step": 189,
+          "new_instruction": "pick up the bbq sauce and place it in the basket",
+          "reset_steps": 18,
+          "reason": "Detected grasp slip/drop around step 188 (empty closed gripper width=0.0010m after lift). -> Grasp slip detected: lift arm safely, open gripper, flush VLA chunk queue, and re-grasp."
+        }
+      ],
+      "video_path": null,
+      "keyframe_strip_path": "results/exp_v5_v3_50ep/keyframes/harness_approach_deflection_libero_object_t3_s4_strip.png",
+      "advantage_tag": "positive_recovery",
+      "curated_for_finetune": true,
+      "extra_metrics": {}
+    },
+    {
+      "episode_id": "harness_approach_deflection_libero_object_t4_s0",
+      "suite": "libero_object",
+      "task_id": 4,
+      "task_name": "pick_up_the_ketchup_and_place_it_in_the_basket",
+      "instruction": "pick up the ketchup and place it in the basket",
+      "fault_name": "approach_deflection",
+      "mode": "harness",
+      "success": true,
+      "total_steps": 252,
+      "elapsed_sec": 11.73,
+      "num_recoveries_triggered": 0,
+      "recovered_from_failure": false,
+      "diagnosis": null,
+      "recovery_history": [],
+      "video_path": null,
+      "keyframe_strip_path": null,
+      "advantage_tag": "positive",
+      "curated_for_finetune": true,
+      "extra_metrics": {}
+    },
+    {
+      "episode_id": "harness_approach_deflection_libero_object_t4_s1",
+      "suite": "libero_object",
+      "task_id": 4,
+      "task_name": "pick_up_the_ketchup_and_place_it_in_the_basket",
+      "instruction": "pick up the ketchup and place it in the basket",
+      "fault_name": "approach_deflection",
+      "mode": "harness",
+      "success": false,
+      "total_steps": 420,
+      "elapsed_sec": 17.87,
+      "num_recoveries_triggered": 1,
+      "recovered_from_failure": false,
+      "diagnosis": {
+        "failure_type": "PLACEMENT_OFFSET",
+        "failure_step": 407,
+        "confidence": 0.75,
+        "root_cause": "Telemetry analysis classified episode failure as PLACEMENT_OFFSET near step 407.",
+        "visual_evidence": "Saved 4-frame chronological strip for inspection.",
+        "telemetry_evidence": "steps=420, grasped_steps=74 (first=56, last=407), eef_path_len=2.52m, max_z=0.278m, final_z=0.073m, avg_action_norm=0.47",
+        "recommended_fix_layer": "HARNESS_RETRY_RESET",
+        "suggested_subgoal": "carefully re-approach and pick up the ketchup and place it in the basket",
+        "diagnostician_backend": "telemetry_hybrid"
+      },
+      "recovery_history": [
+        {
+          "strategy": "reset_and_retry",
+          "trigger_step": 160,
+          "new_instruction": "pick up the ketchup and place it in the basket",
+          "reset_steps": 18,
+          "reason": "Detected grasp slip/drop around step 159 (empty closed gripper width=0.0010m after lift). -> Grasp slip detected: lift arm safely, open gripper, flush VLA chunk queue, and re-grasp."
+        }
+      ],
+      "video_path": null,
+      "keyframe_strip_path": "results/exp_v5_v3_50ep/keyframes/harness_approach_deflection_libero_object_t4_s1_strip.png",
+      "advantage_tag": "negative",
+      "curated_for_finetune": false,
+      "extra_metrics": {}
+    },
+    {
+      "episode_id": "harness_approach_deflection_libero_object_t4_s2",
+      "suite": "libero_object",
+      "task_id": 4,
+      "task_name": "pick_up_the_ketchup_and_place_it_in_the_basket",
+      "instruction": "pick up the ketchup and place it in the basket",
+      "fault_name": "approach_deflection",
+      "mode": "harness",
+      "success": false,
+      "total_steps": 420,
+      "elapsed_sec": 18.53,
+      "num_recoveries_triggered": 1,
+      "recovered_from_failure": false,
+      "diagnosis": {
+        "failure_type": "PLACEMENT_OFFSET",
+        "failure_step": 418,
+        "confidence": 0.75,
+        "root_cause": "Telemetry analysis classified episode failure as PLACEMENT_OFFSET near step 418.",
+        "visual_evidence": "Saved 4-frame chronological strip for inspection.",
+        "telemetry_evidence": "steps=420, grasped_steps=67 (first=56, last=418), eef_path_len=2.55m, max_z=0.268m, final_z=0.062m, avg_action_norm=0.49",
+        "recommended_fix_layer": "HARNESS_RETRY_RESET",
+        "suggested_subgoal": "carefully re-approach and pick up the ketchup and place it in the basket",
+        "diagnostician_backend": "telemetry_hybrid"
+      },
+      "recovery_history": [
+        {
+          "strategy": "reset_and_retry",
+          "trigger_step": 194,
+          "new_instruction": "pick up the ketchup and place it in the basket",
+          "reset_steps": 18,
+          "reason": "Detected grasp slip/drop around step 193 (empty closed gripper width=0.0010m after lift). -> Grasp slip detected: lift arm safely, open gripper, flush VLA chunk queue, and re-grasp."
+        }
+      ],
+      "video_path": null,
+      "keyframe_strip_path": "results/exp_v5_v3_50ep/keyframes/harness_approach_deflection_libero_object_t4_s2_strip.png",
+      "advantage_tag": "negative",
+      "curated_for_finetune": false,
+      "extra_metrics": {}
+    },
+    {
+      "episode_id": "harness_approach_deflection_libero_object_t4_s3",
+      "suite": "libero_object",
+      "task_id": 4,
+      "task_name": "pick_up_the_ketchup_and_place_it_in_the_basket",
+      "instruction": "pick up the ketchup and place it in the basket",
+      "fault_name": "approach_deflection",
+      "mode": "harness",
+      "success": true,
+      "total_steps": 318,
+      "elapsed_sec": 13.93,
+      "num_recoveries_triggered": 1,
+      "recovered_from_failure": true,
+      "diagnosis": null,
+      "recovery_history": [
+        {
+          "strategy": "reset_and_retry",
+          "trigger_step": 184,
+          "new_instruction": "pick up the ketchup and place it in the basket",
+          "reset_steps": 18,
+          "reason": "Detected grasp slip/drop around step 183 (empty closed gripper width=0.0010m after lift). -> Grasp slip detected: lift arm safely, open gripper, flush VLA chunk queue, and re-grasp."
+        }
+      ],
+      "video_path": null,
+      "keyframe_strip_path": "results/exp_v5_v3_50ep/keyframes/harness_approach_deflection_libero_object_t4_s3_strip.png",
+      "advantage_tag": "positive_recovery",
+      "curated_for_finetune": true,
+      "extra_metrics": {}
+    },
+    {
+      "episode_id": "harness_approach_deflection_libero_object_t4_s4",
+      "suite": "libero_object",
+      "task_id": 4,
+      "task_name": "pick_up_the_ketchup_and_place_it_in_the_basket",
+      "instruction": "pick up the ketchup and place it in the basket",
+      "fault_name": "approach_deflection",
+      "mode": "harness",
+      "success": true,
+      "total_steps": 237,
+      "elapsed_sec": 11.26,
+      "num_recoveries_triggered": 0,
+      "recovered_from_failure": false,
+      "diagnosis": null,
+      "recovery_history": [],
+      "video_path": null,
+      "keyframe_strip_path": null,
+      "advantage_tag": "positive",
+      "curated_for_finetune": true,
+      "extra_metrics": {}
+    },
+    {
+      "episode_id": "harness_approach_deflection_libero_object_t5_s0",
+      "suite": "libero_object",
+      "task_id": 5,
+      "task_name": "pick_up_the_tomato_sauce_and_place_it_in_the_basket",
+      "instruction": "pick up the tomato sauce and place it in the basket",
+      "fault_name": "approach_deflection",
+      "mode": "harness",
+      "success": false,
+      "total_steps": 420,
+      "elapsed_sec": 18.05,
+      "num_recoveries_triggered": 1,
+      "recovered_from_failure": false,
+      "diagnosis": {
+        "failure_type": "PLACEMENT_OFFSET",
+        "failure_step": 419,
+        "confidence": 0.75,
+        "root_cause": "Telemetry analysis classified episode failure as PLACEMENT_OFFSET near step 419.",
+        "visual_evidence": "Saved 4-frame chronological strip for inspection.",
+        "telemetry_evidence": "steps=420, grasped_steps=113 (first=79, last=419), eef_path_len=2.25m, max_z=0.306m, final_z=0.035m, avg_action_norm=0.47",
+        "recommended_fix_layer": "HARNESS_RETRY_RESET",
+        "suggested_subgoal": "carefully re-approach and pick up the tomato sauce and place it in the basket",
+        "diagnostician_backend": "telemetry_hybrid"
+      },
+      "recovery_history": [
+        {
+          "strategy": "reset_and_retry",
+          "trigger_step": 280,
+          "new_instruction": "pick up the tomato sauce and place it in the basket",
+          "reset_steps": 18,
+          "reason": "Overtime empty-handed drift at step 279 (no grasp in last 60 steps). -> TIMEOUT detected (attempt #1): reset wrist pose and retry."
+        }
+      ],
+      "video_path": null,
+      "keyframe_strip_path": "results/exp_v5_v3_50ep/keyframes/harness_approach_deflection_libero_object_t5_s0_strip.png",
+      "advantage_tag": "negative",
+      "curated_for_finetune": false,
+      "extra_metrics": {}
+    },
+    {
+      "episode_id": "harness_approach_deflection_libero_object_t5_s1",
+      "suite": "libero_object",
+      "task_id": 5,
+      "task_name": "pick_up_the_tomato_sauce_and_place_it_in_the_basket",
+      "instruction": "pick up the tomato sauce and place it in the basket",
+      "fault_name": "approach_deflection",
+      "mode": "harness",
+      "success": false,
+      "total_steps": 420,
+      "elapsed_sec": 18.4,
+      "num_recoveries_triggered": 1,
+      "recovered_from_failure": false,
+      "diagnosis": {
+        "failure_type": "GRASP_SLIP",
+        "failure_step": 386,
+        "confidence": 0.75,
+        "root_cause": "Telemetry analysis classified episode failure as GRASP_SLIP near step 386.",
+        "visual_evidence": "Saved 4-frame chronological strip for inspection.",
+        "telemetry_evidence": "steps=420, grasped_steps=40 (first=79, last=386), eef_path_len=2.18m, max_z=0.253m, final_z=0.102m, avg_action_norm=0.47",
+        "recommended_fix_layer": "HYBRID_HARNESS_AND_MODEL",
+        "suggested_subgoal": "carefully re-approach and pick up the tomato sauce and place it in the basket",
+        "diagnostician_backend": "telemetry_hybrid"
+      },
+      "recovery_history": [
+        {
+          "strategy": "reset_and_retry",
+          "trigger_step": 171,
+          "new_instruction": "pick up the tomato sauce and place it in the basket",
+          "reset_steps": 18,
+          "reason": "Detected grasp slip/drop around step 170 (empty closed gripper width=0.0010m after lift). -> Grasp slip detected: lift arm safely, open gripper, flush VLA chunk queue, and re-grasp."
+        }
+      ],
+      "video_path": null,
+      "keyframe_strip_path": "results/exp_v5_v3_50ep/keyframes/harness_approach_deflection_libero_object_t5_s1_strip.png",
+      "advantage_tag": "negative",
+      "curated_for_finetune": false,
+      "extra_metrics": {}
+    },
+    {
+      "episode_id": "harness_approach_deflection_libero_object_t5_s2",
+      "suite": "libero_object",
+      "task_id": 5,
+      "task_name": "pick_up_the_tomato_sauce_and_place_it_in_the_basket",
+      "instruction": "pick up the tomato sauce and place it in the basket",
+      "fault_name": "approach_deflection",
+      "mode": "harness",
+      "success": false,
+      "total_steps": 420,
+      "elapsed_sec": 17.75,
+      "num_recoveries_triggered": 1,
+      "recovered_from_failure": false,
+      "diagnosis": {
+        "failure_type": "PLACEMENT_OFFSET",
+        "failure_step": 411,
+        "confidence": 0.75,
+        "root_cause": "Telemetry analysis classified episode failure as PLACEMENT_OFFSET near step 411.",
+        "visual_evidence": "Saved 4-frame chronological strip for inspection.",
+        "telemetry_evidence": "steps=420, grasped_steps=78 (first=59, last=411), eef_path_len=2.04m, max_z=0.269m, final_z=0.089m, avg_action_norm=0.40",
+        "recommended_fix_layer": "HARNESS_RETRY_RESET",
+        "suggested_subgoal": "carefully re-approach and pick up the tomato sauce and place it in the basket",
+        "diagnostician_backend": "telemetry_hybrid"
+      },
+      "recovery_history": [
+        {
+          "strategy": "reset_and_retry",
+          "trigger_step": 161,
+          "new_instruction": "pick up the tomato sauce and place it in the basket",
+          "reset_steps": 18,
+          "reason": "Detected grasp slip/drop around step 160 (empty closed gripper width=0.0011m after lift). -> Grasp slip detected: lift arm safely, open gripper, flush VLA chunk queue, and re-grasp."
+        }
+      ],
+      "video_path": null,
+      "keyframe_strip_path": "results/exp_v5_v3_50ep/keyframes/harness_approach_deflection_libero_object_t5_s2_strip.png",
+      "advantage_tag": "negative",
+      "curated_for_finetune": false,
+      "extra_metrics": {}
+    },
+    {
+      "episode_id": "harness_approach_deflection_libero_object_t5_s3",
+      "suite": "libero_object",
+      "task_id": 5,
+      "task_name": "pick_up_the_tomato_sauce_and_place_it_in_the_basket",
+      "instruction": "pick up the tomato sauce and place it in the basket",
+      "fault_name": "approach_deflection",
+      "mode": "harness",
+      "success": false,
+      "total_steps": 420,
+      "elapsed_sec": 18.31,
+      "num_recoveries_triggered": 1,
+      "recovered_from_failure": false,
+      "diagnosis": {
+        "failure_type": "PLACEMENT_OFFSET",
+        "failure_step": 407,
+        "confidence": 0.75,
+        "root_cause": "Telemetry analysis classified episode failure as PLACEMENT_OFFSET near step 407.",
+        "visual_evidence": "Saved 4-frame chronological strip for inspection.",
+        "telemetry_evidence": "steps=420, grasped_steps=42 (first=94, last=407), eef_path_len=2.24m, max_z=0.250m, final_z=0.150m, avg_action_norm=0.54",
+        "recommended_fix_layer": "HARNESS_RETRY_RESET",
+        "suggested_subgoal": "carefully re-approach and pick up the tomato sauce and place it in the basket",
+        "diagnostician_backend": "telemetry_hybrid"
+      },
+      "recovery_history": [
+        {
+          "strategy": "reset_and_retry",
+          "trigger_step": 180,
+          "new_instruction": "pick up the tomato sauce and place it in the basket",
+          "reset_steps": 18,
+          "reason": "Detected grasp slip/drop around step 179 (empty closed gripper width=0.0010m after lift). -> Grasp slip detected: lift arm safely, open gripper, flush VLA chunk queue, and re-grasp."
+        }
+      ],
+      "video_path": null,
+      "keyframe_strip_path": "results/exp_v5_v3_50ep/keyframes/harness_approach_deflection_libero_object_t5_s3_strip.png",
+      "advantage_tag": "negative",
+      "curated_for_finetune": false,
+      "extra_metrics": {}
+    },
+    {
+      "episode_id": "harness_approach_deflection_libero_object_t5_s4",
+      "suite": "libero_object",
+      "task_id": 5,
+      "task_name": "pick_up_the_tomato_sauce_and_place_it_in_the_basket",
+      "instruction": "pick up the tomato sauce and place it in the basket",
+      "fault_name": "approach_deflection",
+      "mode": "harness",
+      "success": false,
+      "total_steps": 420,
+      "elapsed_sec": 17.72,
+      "num_recoveries_triggered": 1,
+      "recovered_from_failure": false,
+      "diagnosis": {
+        "failure_type": "PLACEMENT_OFFSET",
+        "failure_step": 403,
+        "confidence": 0.75,
+        "root_cause": "Telemetry analysis classified episode failure as PLACEMENT_OFFSET near step 403.",
+        "visual_evidence": "Saved 4-frame chronological strip for inspection.",
+        "telemetry_evidence": "steps=420, grasped_steps=47 (first=138, last=403), eef_path_len=2.05m, max_z=0.268m, final_z=0.143m, avg_action_norm=0.45",
+        "recommended_fix_layer": "HARNESS_RETRY_RESET",
+        "suggested_subgoal": "carefully re-approach and pick up the tomato sauce and place it in the basket",
+        "diagnostician_backend": "telemetry_hybrid"
+      },
+      "recovery_history": [
+        {
+          "strategy": "reset_and_retry",
+          "trigger_step": 276,
+          "new_instruction": "pick up the tomato sauce and place it in the basket",
+          "reset_steps": 18,
+          "reason": "Detected grasp slip/drop around step 275 (empty closed gripper width=0.0010m after lift). -> Grasp slip detected: lift arm safely, open gripper, flush VLA chunk queue, and re-grasp."
+        }
+      ],
+      "video_path": null,
+      "keyframe_strip_path": "results/exp_v5_v3_50ep/keyframes/harness_approach_deflection_libero_object_t5_s4_strip.png",
+      "advantage_tag": "negative",
+      "curated_for_finetune": false,
+      "extra_metrics": {}
+    },
+    {
+      "episode_id": "harness_approach_deflection_libero_object_t6_s0",
+      "suite": "libero_object",
+      "task_id": 6,
+      "task_name": "pick_up_the_butter_and_place_it_in_the_basket",
+      "instruction": "pick up the butter and place it in the basket",
+      "fault_name": "approach_deflection",
+      "mode": "harness",
+      "success": false,
+      "total_steps": 420,
+      "elapsed_sec": 18.3,
+      "num_recoveries_triggered": 1,
+      "recovered_from_failure": false,
+      "diagnosis": {
+        "failure_type": "GRASP_SLIP",
+        "failure_step": 360,
+        "confidence": 0.75,
+        "root_cause": "Telemetry analysis classified episode failure as GRASP_SLIP near step 360.",
+        "visual_evidence": "Saved 4-frame chronological strip for inspection.",
+        "telemetry_evidence": "steps=420, grasped_steps=59 (first=50, last=360), eef_path_len=2.53m, max_z=0.274m, final_z=0.012m, avg_action_norm=0.66",
+        "recommended_fix_layer": "HYBRID_HARNESS_AND_MODEL",
+        "suggested_subgoal": "carefully re-approach and pick up the butter and place it in the basket",
+        "diagnostician_backend": "telemetry_hybrid"
+      },
+      "recovery_history": [
+        {
+          "strategy": "lift_and_realign",
+          "trigger_step": 210,
+          "new_instruction": "pick up the butter and place it in the basket",
+          "reset_steps": 24,
+          "reason": "EEF jammed at step 209: disp=0.0128m despite avg |a|=0.89. -> Collision/jam detected: retract upward with lateral clearance and re-plan approach."
+        }
+      ],
+      "video_path": null,
+      "keyframe_strip_path": "results/exp_v5_v3_50ep/keyframes/harness_approach_deflection_libero_object_t6_s0_strip.png",
+      "advantage_tag": "negative",
+      "curated_for_finetune": false,
+      "extra_metrics": {}
+    },
+    {
+      "episode_id": "harness_approach_deflection_libero_object_t6_s1",
+      "suite": "libero_object",
+      "task_id": 6,
+      "task_name": "pick_up_the_butter_and_place_it_in_the_basket",
+      "instruction": "pick up the butter and place it in the basket",
+      "fault_name": "approach_deflection",
+      "mode": "harness",
+      "success": true,
+      "total_steps": 297,
+      "elapsed_sec": 12.92,
+      "num_recoveries_triggered": 1,
+      "recovered_from_failure": true,
+      "diagnosis": null,
+      "recovery_history": [
+        {
+          "strategy": "reset_and_retry",
+          "trigger_step": 165,
+          "new_instruction": "pick up the butter and place it in the basket",
+          "reset_steps": 18,
+          "reason": "Detected grasp slip/drop around step 164 (empty closed gripper width=0.0010m after lift). -> Grasp slip detected: lift arm safely, open gripper, flush VLA chunk queue, and re-grasp."
+        }
+      ],
+      "video_path": null,
+      "keyframe_strip_path": "results/exp_v5_v3_50ep/keyframes/harness_approach_deflection_libero_object_t6_s1_strip.png",
+      "advantage_tag": "positive_recovery",
+      "curated_for_finetune": true,
+      "extra_metrics": {}
+    },
+    {
+      "episode_id": "harness_approach_deflection_libero_object_t6_s2",
+      "suite": "libero_object",
+      "task_id": 6,
+      "task_name": "pick_up_the_butter_and_place_it_in_the_basket",
+      "instruction": "pick up the butter and place it in the basket",
+      "fault_name": "approach_deflection",
+      "mode": "harness",
+      "success": false,
+      "total_steps": 420,
+      "elapsed_sec": 18.29,
+      "num_recoveries_triggered": 1,
+      "recovered_from_failure": false,
+      "diagnosis": {
+        "failure_type": "PLACEMENT_OFFSET",
+        "failure_step": 401,
+        "confidence": 0.75,
+        "root_cause": "Telemetry analysis classified episode failure as PLACEMENT_OFFSET near step 401.",
+        "visual_evidence": "Saved 4-frame chronological strip for inspection.",
+        "telemetry_evidence": "steps=420, grasped_steps=95 (first=51, last=401), eef_path_len=2.90m, max_z=0.267m, final_z=0.050m, avg_action_norm=0.56",
+        "recommended_fix_layer": "HARNESS_RETRY_RESET",
+        "suggested_subgoal": "carefully re-approach and pick up the butter and place it in the basket",
+        "diagnostician_backend": "telemetry_hybrid"
+      },
+      "recovery_history": [
+        {
+          "strategy": "reset_and_retry",
+          "trigger_step": 166,
+          "new_instruction": "pick up the butter and place it in the basket",
+          "reset_steps": 18,
+          "reason": "Detected grasp slip/drop around step 165 (empty closed gripper width=0.0010m after lift). -> Grasp slip detected: lift arm safely, open gripper, flush VLA chunk queue, and re-grasp."
+        }
+      ],
+      "video_path": null,
+      "keyframe_strip_path": "results/exp_v5_v3_50ep/keyframes/harness_approach_deflection_libero_object_t6_s2_strip.png",
+      "advantage_tag": "negative",
+      "curated_for_finetune": false,
+      "extra_metrics": {}
+    },
+    {
+      "episode_id": "harness_approach_deflection_libero_object_t6_s3",
+      "suite": "libero_object",
+      "task_id": 6,
+      "task_name": "pick_up_the_butter_and_place_it_in_the_basket",
+      "instruction": "pick up the butter and place it in the basket",
+      "fault_name": "approach_deflection",
+      "mode": "harness",
+      "success": false,
+      "total_steps": 420,
+      "elapsed_sec": 17.96,
+      "num_recoveries_triggered": 1,
+      "recovered_from_failure": false,
+      "diagnosis": {
+        "failure_type": "PLACEMENT_OFFSET",
+        "failure_step": 416,
+        "confidence": 0.75,
+        "root_cause": "Telemetry analysis classified episode failure as PLACEMENT_OFFSET near step 416.",
+        "visual_evidence": "Saved 4-frame chronological strip for inspection.",
+        "telemetry_evidence": "steps=420, grasped_steps=82 (first=52, last=416), eef_path_len=2.28m, max_z=0.284m, final_z=0.024m, avg_action_norm=0.54",
+        "recommended_fix_layer": "HARNESS_RETRY_RESET",
+        "suggested_subgoal": "carefully re-approach and pick up the butter and place it in the basket",
+        "diagnostician_backend": "telemetry_hybrid"
+      },
+      "recovery_history": [
+        {
+          "strategy": "lift_and_realign",
+          "trigger_step": 282,
+          "new_instruction": "pick up the butter and place it in the basket",
+          "reset_steps": 24,
+          "reason": "EEF jammed at step 281: disp=0.0148m despite avg |a|=0.65. -> Collision/jam detected: retract upward with lateral clearance and re-plan approach."
+        }
+      ],
+      "video_path": null,
+      "keyframe_strip_path": "results/exp_v5_v3_50ep/keyframes/harness_approach_deflection_libero_object_t6_s3_strip.png",
+      "advantage_tag": "negative",
+      "curated_for_finetune": false,
+      "extra_metrics": {}
+    },
+    {
+      "episode_id": "harness_approach_deflection_libero_object_t6_s4",
+      "suite": "libero_object",
+      "task_id": 6,
+      "task_name": "pick_up_the_butter_and_place_it_in_the_basket",
+      "instruction": "pick up the butter and place it in the basket",
+      "fault_name": "approach_deflection",
+      "mode": "harness",
+      "success": false,
+      "total_steps": 420,
+      "elapsed_sec": 17.87,
+      "num_recoveries_triggered": 1,
+      "recovered_from_failure": false,
+      "diagnosis": {
+        "failure_type": "PLACEMENT_OFFSET",
+        "failure_step": 396,
+        "confidence": 0.75,
+        "root_cause": "Telemetry analysis classified episode failure as PLACEMENT_OFFSET near step 396.",
+        "visual_evidence": "Saved 4-frame chronological strip for inspection.",
+        "telemetry_evidence": "steps=420, grasped_steps=79 (first=48, last=396), eef_path_len=2.93m, max_z=0.263m, final_z=0.081m, avg_action_norm=0.62",
+        "recommended_fix_layer": "HARNESS_RETRY_RESET",
+        "suggested_subgoal": "carefully re-approach and pick up the butter and place it in the basket",
+        "diagnostician_backend": "telemetry_hybrid"
+      },
+      "recovery_history": [
+        {
+          "strategy": "reset_and_retry",
+          "trigger_step": 193,
+          "new_instruction": "pick up the butter and place it in the basket",
+          "reset_steps": 18,
+          "reason": "Detected grasp slip/drop around step 192 (empty closed gripper width=0.0031m after lift). -> Grasp slip detected: lift arm safely, open gripper, flush VLA chunk queue, and re-grasp."
+        }
+      ],
+      "video_path": null,
+      "keyframe_strip_path": "results/exp_v5_v3_50ep/keyframes/harness_approach_deflection_libero_object_t6_s4_strip.png",
+      "advantage_tag": "negative",
+      "curated_for_finetune": false,
+      "extra_metrics": {}
+    },
+    {
+      "episode_id": "harness_approach_deflection_libero_object_t7_s0",
+      "suite": "libero_object",
+      "task_id": 7,
+      "task_name": "pick_up_the_milk_and_place_it_in_the_basket",
+      "instruction": "pick up the milk and place it in the basket",
+      "fault_name": "approach_deflection",
+      "mode": "harness",
+      "success": false,
+      "total_steps": 420,
+      "elapsed_sec": 17.65,
+      "num_recoveries_triggered": 1,
+      "recovered_from_failure": false,
+      "diagnosis": {
+        "failure_type": "PLACEMENT_OFFSET",
+        "failure_step": 419,
+        "confidence": 0.75,
+        "root_cause": "Telemetry analysis classified episode failure as PLACEMENT_OFFSET near step 419.",
+        "visual_evidence": "Saved 4-frame chronological strip for inspection.",
+        "telemetry_evidence": "steps=420, grasped_steps=64 (first=57, last=419), eef_path_len=2.46m, max_z=0.280m, final_z=0.113m, avg_action_norm=0.45",
+        "recommended_fix_layer": "HARNESS_RETRY_RESET",
+        "suggested_subgoal": "carefully re-approach and pick up the milk and place it in the basket",
+        "diagnostician_backend": "telemetry_hybrid"
+      },
+      "recovery_history": [
+        {
+          "strategy": "reset_and_retry",
+          "trigger_step": 191,
+          "new_instruction": "pick up the milk and place it in the basket",
+          "reset_steps": 18,
+          "reason": "Detected grasp slip/drop around step 190 (empty closed gripper width=0.0010m after lift). -> Grasp slip detected: lift arm safely, open gripper, flush VLA chunk queue, and re-grasp."
+        }
+      ],
+      "video_path": null,
+      "keyframe_strip_path": "results/exp_v5_v3_50ep/keyframes/harness_approach_deflection_libero_object_t7_s0_strip.png",
+      "advantage_tag": "negative",
+      "curated_for_finetune": false,
+      "extra_metrics": {}
+    },
+    {
+      "episode_id": "harness_approach_deflection_libero_object_t7_s1",
+      "suite": "libero_object",
+      "task_id": 7,
+      "task_name": "pick_up_the_milk_and_place_it_in_the_basket",
+      "instruction": "pick up the milk and place it in the basket",
+      "fault_name": "approach_deflection",
+      "mode": "harness",
+      "success": false,
+      "total_steps": 420,
+      "elapsed_sec": 18.08,
+      "num_recoveries_triggered": 1,
+      "recovered_from_failure": false,
+      "diagnosis": {
+        "failure_type": "GRASP_SLIP",
+        "failure_step": 394,
+        "confidence": 0.75,
+        "root_cause": "Telemetry analysis classified episode failure as GRASP_SLIP near step 394.",
+        "visual_evidence": "Saved 4-frame chronological strip for inspection.",
+        "telemetry_evidence": "steps=420, grasped_steps=57 (first=50, last=394), eef_path_len=2.86m, max_z=0.381m, final_z=0.174m, avg_action_norm=0.52",
+        "recommended_fix_layer": "HYBRID_HARNESS_AND_MODEL",
+        "suggested_subgoal": "carefully re-approach and pick up the milk and place it in the basket",
+        "diagnostician_backend": "telemetry_hybrid"
+      },
+      "recovery_history": [
+        {
+          "strategy": "reset_and_retry",
+          "trigger_step": 159,
+          "new_instruction": "pick up the milk and place it in the basket",
+          "reset_steps": 18,
+          "reason": "Detected grasp slip/drop around step 158 (empty closed gripper width=0.0010m after lift). -> Grasp slip detected: lift arm safely, open gripper, flush VLA chunk queue, and re-grasp."
+        }
+      ],
+      "video_path": null,
+      "keyframe_strip_path": "results/exp_v5_v3_50ep/keyframes/harness_approach_deflection_libero_object_t7_s1_strip.png",
+      "advantage_tag": "negative",
+      "curated_for_finetune": false,
+      "extra_metrics": {}
+    },
+    {
+      "episode_id": "harness_approach_deflection_libero_object_t7_s2",
+      "suite": "libero_object",
+      "task_id": 7,
+      "task_name": "pick_up_the_milk_and_place_it_in_the_basket",
+      "instruction": "pick up the milk and place it in the basket",
+      "fault_name": "approach_deflection",
+      "mode": "harness",
+      "success": false,
+      "total_steps": 420,
+      "elapsed_sec": 18.08,
+      "num_recoveries_triggered": 1,
+      "recovered_from_failure": false,
+      "diagnosis": {
+        "failure_type": "PLACEMENT_OFFSET",
+        "failure_step": 415,
+        "confidence": 0.75,
+        "root_cause": "Telemetry analysis classified episode failure as PLACEMENT_OFFSET near step 415.",
+        "visual_evidence": "Saved 4-frame chronological strip for inspection.",
+        "telemetry_evidence": "steps=420, grasped_steps=63 (first=58, last=415), eef_path_len=2.45m, max_z=0.276m, final_z=0.091m, avg_action_norm=0.46",
+        "recommended_fix_layer": "HARNESS_RETRY_RESET",
+        "suggested_subgoal": "carefully re-approach and pick up the milk and place it in the basket",
+        "diagnostician_backend": "telemetry_hybrid"
+      },
+      "recovery_history": [
+        {
+          "strategy": "reset_and_retry",
+          "trigger_step": 162,
+          "new_instruction": "pick up the milk and place it in the basket",
+          "reset_steps": 18,
+          "reason": "Detected grasp slip/drop around step 161 (empty closed gripper width=0.0018m after lift). -> Grasp slip detected: lift arm safely, open gripper, flush VLA chunk queue, and re-grasp."
+        }
+      ],
+      "video_path": null,
+      "keyframe_strip_path": "results/exp_v5_v3_50ep/keyframes/harness_approach_deflection_libero_object_t7_s2_strip.png",
+      "advantage_tag": "negative",
+      "curated_for_finetune": false,
+      "extra_metrics": {}
+    },
+    {
+      "episode_id": "harness_approach_deflection_libero_object_t7_s3",
+      "suite": "libero_object",
+      "task_id": 7,
+      "task_name": "pick_up_the_milk_and_place_it_in_the_basket",
+      "instruction": "pick up the milk and place it in the basket",
+      "fault_name": "approach_deflection",
+      "mode": "harness",
+      "success": false,
+      "total_steps": 420,
+      "elapsed_sec": 17.73,
+      "num_recoveries_triggered": 1,
+      "recovered_from_failure": false,
+      "diagnosis": {
+        "failure_type": "GRASP_SLIP",
+        "failure_step": 387,
+        "confidence": 0.75,
+        "root_cause": "Telemetry analysis classified episode failure as GRASP_SLIP near step 387.",
+        "visual_evidence": "Saved 4-frame chronological strip for inspection.",
+        "telemetry_evidence": "steps=420, grasped_steps=73 (first=57, last=387), eef_path_len=2.59m, max_z=0.273m, final_z=0.025m, avg_action_norm=0.51",
+        "recommended_fix_layer": "HYBRID_HARNESS_AND_MODEL",
+        "suggested_subgoal": "carefully re-approach and pick up the milk and place it in the basket",
+        "diagnostician_backend": "telemetry_hybrid"
+      },
+      "recovery_history": [
+        {
+          "strategy": "reset_and_retry",
+          "trigger_step": 160,
+          "new_instruction": "pick up the milk and place it in the basket",
+          "reset_steps": 18,
+          "reason": "Detected grasp slip/drop around step 159 (empty closed gripper width=0.0010m after lift). -> Grasp slip detected: lift arm safely, open gripper, flush VLA chunk queue, and re-grasp."
+        }
+      ],
+      "video_path": null,
+      "keyframe_strip_path": "results/exp_v5_v3_50ep/keyframes/harness_approach_deflection_libero_object_t7_s3_strip.png",
+      "advantage_tag": "negative",
+      "curated_for_finetune": false,
+      "extra_metrics": {}
+    },
+    {
+      "episode_id": "harness_approach_deflection_libero_object_t7_s4",
+      "suite": "libero_object",
+      "task_id": 7,
+      "task_name": "pick_up_the_milk_and_place_it_in_the_basket",
+      "instruction": "pick up the milk and place it in the basket",
+      "fault_name": "approach_deflection",
+      "mode": "harness",
+      "success": false,
+      "total_steps": 420,
+      "elapsed_sec": 18.08,
+      "num_recoveries_triggered": 1,
+      "recovered_from_failure": false,
+      "diagnosis": {
+        "failure_type": "GRASP_SLIP",
+        "failure_step": 375,
+        "confidence": 0.75,
+        "root_cause": "Telemetry analysis classified episode failure as GRASP_SLIP near step 375.",
+        "visual_evidence": "Saved 4-frame chronological strip for inspection.",
+        "telemetry_evidence": "steps=420, grasped_steps=52 (first=59, last=375), eef_path_len=2.86m, max_z=0.285m, final_z=0.091m, avg_action_norm=0.53",
+        "recommended_fix_layer": "HYBRID_HARNESS_AND_MODEL",
+        "suggested_subgoal": "carefully re-approach and pick up the milk and place it in the basket",
+        "diagnostician_backend": "telemetry_hybrid"
+      },
+      "recovery_history": [
+        {
+          "strategy": "reset_and_retry",
+          "trigger_step": 160,
+          "new_instruction": "pick up the milk and place it in the basket",
+          "reset_steps": 18,
+          "reason": "Detected grasp slip/drop around step 159 (empty closed gripper width=0.0010m after lift). -> Grasp slip detected: lift arm safely, open gripper, flush VLA chunk queue, and re-grasp."
+        }
+      ],
+      "video_path": null,
+      "keyframe_strip_path": "results/exp_v5_v3_50ep/keyframes/harness_approach_deflection_libero_object_t7_s4_strip.png",
+      "advantage_tag": "negative",
+      "curated_for_finetune": false,
+      "extra_metrics": {}
+    },
+    {
+      "episode_id": "harness_approach_deflection_libero_object_t8_s0",
+      "suite": "libero_object",
+      "task_id": 8,
+      "task_name": "pick_up_the_chocolate_pudding_and_place_it_in_the_basket",
+      "instruction": "pick up the chocolate pudding and place it in the basket",
+      "fault_name": "approach_deflection",
+      "mode": "harness",
+      "success": false,
+      "total_steps": 420,
+      "elapsed_sec": 17.73,
+      "num_recoveries_triggered": 1,
+      "recovered_from_failure": false,
+      "diagnosis": {
+        "failure_type": "PLACEMENT_OFFSET",
+        "failure_step": 395,
+        "confidence": 0.75,
+        "root_cause": "Telemetry analysis classified episode failure as PLACEMENT_OFFSET near step 395.",
+        "visual_evidence": "Saved 4-frame chronological strip for inspection.",
+        "telemetry_evidence": "steps=420, grasped_steps=70 (first=51, last=395), eef_path_len=3.03m, max_z=0.264m, final_z=0.058m, avg_action_norm=0.60",
+        "recommended_fix_layer": "HARNESS_RETRY_RESET",
+        "suggested_subgoal": "carefully re-approach and pick up the chocolate pudding and place it in the basket",
+        "diagnostician_backend": "telemetry_hybrid"
+      },
+      "recovery_history": [
+        {
+          "strategy": "reset_and_retry",
+          "trigger_step": 169,
+          "new_instruction": "pick up the chocolate pudding and place it in the basket",
+          "reset_steps": 18,
+          "reason": "Detected grasp slip/drop around step 168 (empty closed gripper width=0.0011m after lift). -> Grasp slip detected: lift arm safely, open gripper, flush VLA chunk queue, and re-grasp."
+        }
+      ],
+      "video_path": null,
+      "keyframe_strip_path": "results/exp_v5_v3_50ep/keyframes/harness_approach_deflection_libero_object_t8_s0_strip.png",
+      "advantage_tag": "negative",
+      "curated_for_finetune": false,
+      "extra_metrics": {}
+    },
+    {
+      "episode_id": "harness_approach_deflection_libero_object_t8_s1",
+      "suite": "libero_object",
+      "task_id": 8,
+      "task_name": "pick_up_the_chocolate_pudding_and_place_it_in_the_basket",
+      "instruction": "pick up the chocolate pudding and place it in the basket",
+      "fault_name": "approach_deflection",
+      "mode": "harness",
+      "success": true,
+      "total_steps": 317,
+      "elapsed_sec": 14.76,
+      "num_recoveries_triggered": 1,
+      "recovered_from_failure": true,
+      "diagnosis": null,
+      "recovery_history": [
+        {
+          "strategy": "reset_and_retry",
+          "trigger_step": 162,
+          "new_instruction": "pick up the chocolate pudding and place it in the basket",
+          "reset_steps": 18,
+          "reason": "Detected grasp slip/drop around step 161 (empty closed gripper width=0.0010m after lift). -> Grasp slip detected: lift arm safely, open gripper, flush VLA chunk queue, and re-grasp."
+        }
+      ],
+      "video_path": null,
+      "keyframe_strip_path": "results/exp_v5_v3_50ep/keyframes/harness_approach_deflection_libero_object_t8_s1_strip.png",
+      "advantage_tag": "positive_recovery",
+      "curated_for_finetune": true,
+      "extra_metrics": {}
+    },
+    {
+      "episode_id": "harness_approach_deflection_libero_object_t8_s2",
+      "suite": "libero_object",
+      "task_id": 8,
+      "task_name": "pick_up_the_chocolate_pudding_and_place_it_in_the_basket",
+      "instruction": "pick up the chocolate pudding and place it in the basket",
+      "fault_name": "approach_deflection",
+      "mode": "harness",
+      "success": false,
+      "total_steps": 420,
+      "elapsed_sec": 17.56,
+      "num_recoveries_triggered": 1,
+      "recovered_from_failure": false,
+      "diagnosis": {
+        "failure_type": "PLACEMENT_OFFSET",
+        "failure_step": 395,
+        "confidence": 0.75,
+        "root_cause": "Telemetry analysis classified episode failure as PLACEMENT_OFFSET near step 395.",
+        "visual_evidence": "Saved 4-frame chronological strip for inspection.",
+        "telemetry_evidence": "steps=420, grasped_steps=59 (first=55, last=395), eef_path_len=3.03m, max_z=0.283m, final_z=0.054m, avg_action_norm=0.58",
+        "recommended_fix_layer": "HARNESS_RETRY_RESET",
+        "suggested_subgoal": "carefully re-approach and pick up the chocolate pudding and place it in the basket",
+        "diagnostician_backend": "telemetry_hybrid"
+      },
+      "recovery_history": [
+        {
+          "strategy": "reset_and_retry",
+          "trigger_step": 180,
+          "new_instruction": "pick up the chocolate pudding and place it in the basket",
+          "reset_steps": 18,
+          "reason": "Detected grasp slip/drop around step 179 (empty closed gripper width=0.0011m after lift). -> Grasp slip detected: lift arm safely, open gripper, flush VLA chunk queue, and re-grasp."
+        }
+      ],
+      "video_path": null,
+      "keyframe_strip_path": "results/exp_v5_v3_50ep/keyframes/harness_approach_deflection_libero_object_t8_s2_strip.png",
+      "advantage_tag": "negative",
+      "curated_for_finetune": false,
+      "extra_metrics": {}
+    },
+    {
+      "episode_id": "harness_approach_deflection_libero_object_t8_s3",
+      "suite": "libero_object",
+      "task_id": 8,
+      "task_name": "pick_up_the_chocolate_pudding_and_place_it_in_the_basket",
+      "instruction": "pick up the chocolate pudding and place it in the basket",
+      "fault_name": "approach_deflection",
+      "mode": "harness",
+      "success": false,
+      "total_steps": 420,
+      "elapsed_sec": 17.86,
+      "num_recoveries_triggered": 1,
+      "recovered_from_failure": false,
+      "diagnosis": {
+        "failure_type": "PLACEMENT_OFFSET",
+        "failure_step": 406,
+        "confidence": 0.75,
+        "root_cause": "Telemetry analysis classified episode failure as PLACEMENT_OFFSET near step 406.",
+        "visual_evidence": "Saved 4-frame chronological strip for inspection.",
+        "telemetry_evidence": "steps=420, grasped_steps=60 (first=53, last=406), eef_path_len=3.06m, max_z=0.265m, final_z=0.124m, avg_action_norm=0.63",
+        "recommended_fix_layer": "HARNESS_RETRY_RESET",
+        "suggested_subgoal": "carefully re-approach and pick up the chocolate pudding and place it in the basket",
+        "diagnostician_backend": "telemetry_hybrid"
+      },
+      "recovery_history": [
+        {
+          "strategy": "reset_and_retry",
+          "trigger_step": 240,
+          "new_instruction": "pick up the chocolate pudding and place it in the basket",
+          "reset_steps": 18,
+          "reason": "Detected grasp slip/drop around step 239 (empty closed gripper width=0.0011m after lift). -> Grasp slip detected: lift arm safely, open gripper, flush VLA chunk queue, and re-grasp."
+        }
+      ],
+      "video_path": null,
+      "keyframe_strip_path": "results/exp_v5_v3_50ep/keyframes/harness_approach_deflection_libero_object_t8_s3_strip.png",
+      "advantage_tag": "negative",
+      "curated_for_finetune": false,
+      "extra_metrics": {}
+    },
+    {
+      "episode_id": "harness_approach_deflection_libero_object_t8_s4",
+      "suite": "libero_object",
+      "task_id": 8,
+      "task_name": "pick_up_the_chocolate_pudding_and_place_it_in_the_basket",
+      "instruction": "pick up the chocolate pudding and place it in the basket",
+      "fault_name": "approach_deflection",
+      "mode": "harness",
+      "success": false,
+      "total_steps": 420,
+      "elapsed_sec": 17.74,
+      "num_recoveries_triggered": 1,
+      "recovered_from_failure": false,
+      "diagnosis": {
+        "failure_type": "PLACEMENT_OFFSET",
+        "failure_step": 419,
+        "confidence": 0.75,
+        "root_cause": "Telemetry analysis classified episode failure as PLACEMENT_OFFSET near step 419.",
+        "visual_evidence": "Saved 4-frame chronological strip for inspection.",
+        "telemetry_evidence": "steps=420, grasped_steps=69 (first=55, last=419), eef_path_len=2.63m, max_z=0.276m, final_z=0.011m, avg_action_norm=0.62",
+        "recommended_fix_layer": "HARNESS_RETRY_RESET",
+        "suggested_subgoal": "carefully re-approach and pick up the chocolate pudding and place it in the basket",
+        "diagnostician_backend": "telemetry_hybrid"
+      },
+      "recovery_history": [
+        {
+          "strategy": "reset_and_retry",
+          "trigger_step": 210,
+          "new_instruction": "pick up the chocolate pudding and place it in the basket",
+          "reset_steps": 18,
+          "reason": "Detected grasp slip/drop around step 209 (empty closed gripper width=0.0010m after lift). -> Grasp slip detected: lift arm safely, open gripper, flush VLA chunk queue, and re-grasp."
+        }
+      ],
+      "video_path": null,
+      "keyframe_strip_path": "results/exp_v5_v3_50ep/keyframes/harness_approach_deflection_libero_object_t8_s4_strip.png",
+      "advantage_tag": "negative",
+      "curated_for_finetune": false,
+      "extra_metrics": {}
+    },
+    {
+      "episode_id": "harness_approach_deflection_libero_object_t9_s0",
+      "suite": "libero_object",
+      "task_id": 9,
+      "task_name": "pick_up_the_orange_juice_and_place_it_in_the_basket",
+      "instruction": "pick up the orange juice and place it in the basket",
+      "fault_name": "approach_deflection",
+      "mode": "harness",
+      "success": false,
+      "total_steps": 420,
+      "elapsed_sec": 18.73,
+      "num_recoveries_triggered": 1,
+      "recovered_from_failure": false,
+      "diagnosis": {
+        "failure_type": "PLACEMENT_OFFSET",
+        "failure_step": 401,
+        "confidence": 0.75,
+        "root_cause": "Telemetry analysis classified episode failure as PLACEMENT_OFFSET near step 401.",
+        "visual_evidence": "Saved 4-frame chronological strip for inspection.",
+        "telemetry_evidence": "steps=420, grasped_steps=114 (first=76, last=401), eef_path_len=2.41m, max_z=0.319m, final_z=0.132m, avg_action_norm=0.52",
+        "recommended_fix_layer": "HARNESS_RETRY_RESET",
+        "suggested_subgoal": "carefully re-approach and pick up the orange juice and place it in the basket",
+        "diagnostician_backend": "telemetry_hybrid"
+      },
+      "recovery_history": [
+        {
+          "strategy": "reset_and_retry",
+          "trigger_step": 303,
+          "new_instruction": "pick up the orange juice and place it in the basket",
+          "reset_steps": 18,
+          "reason": "Overtime empty-handed drift at step 302 (no grasp in last 60 steps). -> TIMEOUT detected (attempt #1): reset wrist pose and retry."
+        }
+      ],
+      "video_path": null,
+      "keyframe_strip_path": "results/exp_v5_v3_50ep/keyframes/harness_approach_deflection_libero_object_t9_s0_strip.png",
+      "advantage_tag": "negative",
+      "curated_for_finetune": false,
+      "extra_metrics": {}
+    },
+    {
+      "episode_id": "harness_approach_deflection_libero_object_t9_s1",
+      "suite": "libero_object",
+      "task_id": 9,
+      "task_name": "pick_up_the_orange_juice_and_place_it_in_the_basket",
+      "instruction": "pick up the orange juice and place it in the basket",
+      "fault_name": "approach_deflection",
+      "mode": "harness",
+      "success": false,
+      "total_steps": 420,
+      "elapsed_sec": 17.92,
+      "num_recoveries_triggered": 1,
+      "recovered_from_failure": false,
+      "diagnosis": {
+        "failure_type": "PLACEMENT_OFFSET",
+        "failure_step": 419,
+        "confidence": 0.75,
+        "root_cause": "Telemetry analysis classified episode failure as PLACEMENT_OFFSET near step 419.",
+        "visual_evidence": "Saved 4-frame chronological strip for inspection.",
+        "telemetry_evidence": "steps=420, grasped_steps=161 (first=56, last=419), eef_path_len=2.90m, max_z=0.323m, final_z=0.267m, avg_action_norm=0.61",
+        "recommended_fix_layer": "HARNESS_RETRY_RESET",
+        "suggested_subgoal": "carefully re-approach and pick up the orange juice and place it in the basket",
+        "diagnostician_backend": "telemetry_hybrid"
+      },
+      "recovery_history": [
+        {
+          "strategy": "lift_and_realign",
+          "trigger_step": 170,
+          "new_instruction": "pick up the orange juice and place it in the basket",
+          "reset_steps": 24,
+          "reason": "EEF jammed at step 169: disp=0.0141m despite avg |a|=0.40. -> Collision/jam detected: retract upward with lateral clearance and re-plan approach."
+        }
+      ],
+      "video_path": null,
+      "keyframe_strip_path": "results/exp_v5_v3_50ep/keyframes/harness_approach_deflection_libero_object_t9_s1_strip.png",
+      "advantage_tag": "negative",
+      "curated_for_finetune": false,
+      "extra_metrics": {}
+    },
+    {
+      "episode_id": "harness_approach_deflection_libero_object_t9_s2",
+      "suite": "libero_object",
+      "task_id": 9,
+      "task_name": "pick_up_the_orange_juice_and_place_it_in_the_basket",
+      "instruction": "pick up the orange juice and place it in the basket",
+      "fault_name": "approach_deflection",
+      "mode": "harness",
+      "success": false,
+      "total_steps": 420,
+      "elapsed_sec": 18.85,
+      "num_recoveries_triggered": 1,
+      "recovered_from_failure": false,
+      "diagnosis": {
+        "failure_type": "GRASP_SLIP",
+        "failure_step": 347,
+        "confidence": 0.75,
+        "root_cause": "Telemetry analysis classified episode failure as GRASP_SLIP near step 347.",
+        "visual_evidence": "Saved 4-frame chronological strip for inspection.",
+        "telemetry_evidence": "steps=420, grasped_steps=163 (first=60, last=347), eef_path_len=2.60m, max_z=0.313m, final_z=0.163m, avg_action_norm=0.51",
+        "recommended_fix_layer": "HYBRID_HARNESS_AND_MODEL",
+        "suggested_subgoal": "carefully re-approach and pick up the orange juice and place it in the basket",
+        "diagnostician_backend": "telemetry_hybrid"
+      },
+      "recovery_history": [
+        {
+          "strategy": "reset_and_retry",
+          "trigger_step": 174,
+          "new_instruction": "pick up the orange juice and place it in the basket",
+          "reset_steps": 18,
+          "reason": "Policy stagnated at step 173: EEF displacement=0.0145m over 40 steps. -> TIMEOUT detected (attempt #1): reset wrist pose and retry."
+        }
+      ],
+      "video_path": null,
+      "keyframe_strip_path": "results/exp_v5_v3_50ep/keyframes/harness_approach_deflection_libero_object_t9_s2_strip.png",
+      "advantage_tag": "negative",
+      "curated_for_finetune": false,
+      "extra_metrics": {}
+    },
+    {
+      "episode_id": "harness_approach_deflection_libero_object_t9_s3",
+      "suite": "libero_object",
+      "task_id": 9,
+      "task_name": "pick_up_the_orange_juice_and_place_it_in_the_basket",
+      "instruction": "pick up the orange juice and place it in the basket",
+      "fault_name": "approach_deflection",
+      "mode": "harness",
+      "success": false,
+      "total_steps": 420,
+      "elapsed_sec": 18.29,
+      "num_recoveries_triggered": 1,
+      "recovered_from_failure": false,
+      "diagnosis": {
+        "failure_type": "PLACEMENT_OFFSET",
+        "failure_step": 419,
+        "confidence": 0.75,
+        "root_cause": "Telemetry analysis classified episode failure as PLACEMENT_OFFSET near step 419.",
+        "visual_evidence": "Saved 4-frame chronological strip for inspection.",
+        "telemetry_evidence": "steps=420, grasped_steps=161 (first=57, last=419), eef_path_len=2.28m, max_z=0.314m, final_z=0.027m, avg_action_norm=0.47",
+        "recommended_fix_layer": "HARNESS_RETRY_RESET",
+        "suggested_subgoal": "carefully re-approach and pick up the orange juice and place it in the basket",
+        "diagnostician_backend": "telemetry_hybrid"
+      },
+      "recovery_history": [
+        {
+          "strategy": "reset_and_retry",
+          "trigger_step": 274,
+          "new_instruction": "pick up the orange juice and place it in the basket",
+          "reset_steps": 18,
+          "reason": "Overtime empty-handed drift at step 273 (no grasp in last 60 steps). -> TIMEOUT detected (attempt #1): reset wrist pose and retry."
+        }
+      ],
+      "video_path": null,
+      "keyframe_strip_path": "results/exp_v5_v3_50ep/keyframes/harness_approach_deflection_libero_object_t9_s3_strip.png",
+      "advantage_tag": "negative",
+      "curated_for_finetune": false,
+      "extra_metrics": {}
+    },
+    {
+      "episode_id": "harness_approach_deflection_libero_object_t9_s4",
+      "suite": "libero_object",
+      "task_id": 9,
+      "task_name": "pick_up_the_orange_juice_and_place_it_in_the_basket",
+      "instruction": "pick up the orange juice and place it in the basket",
+      "fault_name": "approach_deflection",
+      "mode": "harness",
+      "success": false,
+      "total_steps": 420,
+      "elapsed_sec": 18.27,
+      "num_recoveries_triggered": 1,
+      "recovered_from_failure": false,
+      "diagnosis": {
+        "failure_type": "GRASP_SLIP",
+        "failure_step": 321,
+        "confidence": 0.75,
+        "root_cause": "Telemetry analysis classified episode failure as GRASP_SLIP near step 321.",
+        "visual_evidence": "Saved 4-frame chronological strip for inspection.",
+        "telemetry_evidence": "steps=420, grasped_steps=146 (first=57, last=321), eef_path_len=2.63m, max_z=0.368m, final_z=0.144m, avg_action_norm=0.50",
+        "recommended_fix_layer": "HYBRID_HARNESS_AND_MODEL",
+        "suggested_subgoal": "carefully re-approach and pick up the orange juice and place it in the basket",
+        "diagnostician_backend": "telemetry_hybrid"
+      },
+      "recovery_history": [
+        {
+          "strategy": "reset_and_retry",
+          "trigger_step": 206,
+          "new_instruction": "pick up the orange juice and place it in the basket",
+          "reset_steps": 18,
+          "reason": "Overtime empty-handed drift at step 205 (no grasp in last 60 steps). -> TIMEOUT detected (attempt #1): reset wrist pose and retry."
+        }
+      ],
+      "video_path": null,
+      "keyframe_strip_path": "results/exp_v5_v3_50ep/keyframes/harness_approach_deflection_libero_object_t9_s4_strip.png",
+      "advantage_tag": "negative",
+      "curated_for_finetune": false,
+      "extra_metrics": {}
+    }
+  ]
+}

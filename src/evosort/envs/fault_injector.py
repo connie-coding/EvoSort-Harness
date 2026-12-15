@@ -56,12 +56,19 @@ class FaultInjector:
         act = np.array(action, dtype=np.float32, copy=True)
         meta = {"fault_active": False, "fault_event": None}
 
-        # 1. Initial wrist jitter on first few steps
+        # 1. Initial wrist jitter / approach deflection on first steps
+        if self.config.initial_drift_bias is not None and step < self.config.initial_drift_steps:
+            bias = np.asarray(self.config.initial_drift_bias, dtype=np.float32)
+            act[:3] = np.clip(act[:3] + bias[:3], -1.0, 1.0)
+            meta["fault_active"] = True
+            meta["fault_event"] = "approach_deflection"
+
         if self.config.initial_eef_jitter > 0.0 and step < 12:
             jitter = self.rng.normal(0.0, self.config.initial_eef_jitter, size=3)
             act[:3] = np.clip(act[:3] + jitter, -1.0, 1.0)
             meta["fault_active"] = True
-            meta["fault_event"] = "initial_eef_jitter"
+            if meta["fault_event"] is None:
+                meta["fault_event"] = "initial_eef_jitter"
 
         # 2. Continuous low-level execution noise
         if self.config.action_noise_std > 0.0:

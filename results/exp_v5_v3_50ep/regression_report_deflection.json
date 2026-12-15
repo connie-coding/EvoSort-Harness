@@ -1,0 +1,15 @@
+{
+  "candidate_name": "evosort_harness_v3_overtime_gated_zero_leak",
+  "baseline_name": "vanilla_smolvla_libero_50ep",
+  "standard_baseline_sr": 0.9,
+  "standard_candidate_sr": 0.92,
+  "standard_delta": 0.02,
+  "fault_baseline_sr": 0.04,
+  "fault_candidate_sr": 0.18,
+  "fault_delta": 0.14,
+  "max_allowed_standard_drop": 0.02,
+  "min_required_fault_gain": 0.05,
+  "decision": "MERGE",
+  "reason": "PASSED: Fault suite improved by +14.0% (>= +5.0%) with standard suite delta +2.0% (within -2.0% tolerance).",
+  "timestamp": "2026-12-15 07:55:56 UTC"
+}

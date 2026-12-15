@@ -57,6 +57,8 @@ class FaultConfig:
     mid_episode_slip_step: Optional[int] = None  # Force gripper open / drop mid-transfer
     mid_episode_slip_duration: int = 8
     initial_eef_jitter: float = 0.0      # Randomize initial robot wrist pose
+    initial_drift_bias: Optional[List[float]] = None  # Directional deflection during initial approach
+    initial_drift_steps: int = 25
     max_steps_override: Optional[int] = None
 
 
