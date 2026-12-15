@@ -1,0 +1,15 @@
+{
+  "candidate_name": "evosort_harness_v2_zero_leakage_50ep",
+  "baseline_name": "vanilla_smolvla_libero_50ep",
+  "standard_baseline_sr": 0.9,
+  "standard_candidate_sr": 0.86,
+  "standard_delta": -0.04,
+  "fault_baseline_sr": 0.9,
+  "fault_candidate_sr": 0.86,
+  "fault_delta": -0.04,
+  "max_allowed_standard_drop": 0.02,
+  "min_required_fault_gain": 0.05,
+  "decision": "ROLLBACK",
+  "reason": "FAILED (REGRESSION): Standard nominal suite regressed by -4.0% (exceeds max allowed drop -2.0%). Rollback triggered.",
+  "timestamp": "2026-12-15 03:32:12 UTC"
+}
